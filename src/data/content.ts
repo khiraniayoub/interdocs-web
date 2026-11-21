@@ -1706,7 +1706,7 @@ export const CITIES: City[] = [
       nl: "24/7 privéarts bezoekt uw hotel of appartement in het historisch centrum van Málaga, La Malagueta, Soho, Muelle Uno, El Palo en Pedregalejo binnen 30–60 min (€130 dag / €140 nacht & weekend). Alleen een recept nodig? Ontvang binnen 15 min online een officieel Spaans QR-recept.",
     },
     metaTitle: {
-      en: "Doctor & Urgent Care Near You in Málaga | Hotel Visits 24/7",
+      en: "24/7 Urgent Care & English-Speaking Doctor in Málaga | Hotel Visits",
       es: "Médico y Urgencias Cerca de Ti en Málaga | Visitas a Hotel 24/7",
       de: "Arzt & Notfalldienst in Ihrer Nähe in Málaga | Hotelbesuche 24/7",
       fr: "Médecin & Urgences Près de Vous à Málaga | Visite Hôtel 24/7",
@@ -1719,7 +1719,7 @@ export const CITIES: City[] = [
       nl: "Arts & Spoedzorg in de Buurt in Málaga | Hotelarts 24/7",
     },
     metaDesc: {
-      en: "Urgent care near you in Málaga. English-speaking private doctors visit your hotel room or apartment 24/7 in 30–60 min. Travel insurance reports & official prescriptions.",
+      en: "24/7 urgent care & English-speaking doctor in Málaga. Private GP visits your hotel, Airbnb or apartment in 30–60 min. Travel insurance reports & QR prescriptions.",
       es: "¿Buscas un médico cerca de ti en Málaga? Médicos privados visitan tu hotel o apartamento 24/7 en 30–60 min. Informes médicos para seguros.",
       de: "Arzt in Ihrer Nähe in Málaga. Deutsch- und englischsprachige Privatärzte besuchen Ihr Hotel oder Apartment 24/7 in 30–60 Min. Versicherungsberichte.",
       fr: "Médecin près de chez vous à Málaga. Médecins privés visitant votre chambre d'hôtel ou appartement 24h/24 en 30–60 min. Factures assurance.",
@@ -1732,7 +1732,7 @@ export const CITIES: City[] = [
       nl: "Arts in de buurt nodig in Málaga? Meertalige privéartsen bezoeken uw hotel of appartement 24/7 binnen 30–60 min. Factuur voor verzekering.",
     },
     h1: {
-      en: "Private Doctor & Urgent Care in Málaga — Hotel & Home Visits",
+      en: "24/7 Urgent Care & English-Speaking Doctor in Málaga — Hotel & Home Visits",
       es: "Médico Privado y Urgencias en Málaga — Visitas a Hotel y Domicilio",
       de: "Privatarzt & Notfallversorgung in Málaga — Hotelbesuche 24/7",
       fr: "Médecin Privé & Soins d'Urgence à Málaga — Visites Hôtel",
@@ -1776,7 +1776,7 @@ export const CITIES: City[] = [
       nl: "Vermijd lange wachttijden in Marbella. Onze privéartsen bezoeken uw hotel, villa of appartement 24/7 binnen 30–60 min in Marbella Centrum, Puerto Banús, Nueva Andalucía, Golden Mile, San Pedro Alcántara en Elviria (vast tarief €140). Alleen medicatie nodig? Ontvang binnen 15 min een officieel Spaans QR-recept op uw telefoon.",
     },
     metaTitle: {
-      en: "Doctor & Urgent Care Near You in Marbella | Hotel Visits 24/7",
+      en: "24/7 Urgent Care & English-Speaking Doctor in Marbella | Hotel Visits",
       es: "Médico y Urgencias Cerca de Ti en Marbella | Visitas a Hotel 24/7",
       de: "Arzt & Notfalldienst in Ihrer Nähe in Marbella | Hotelbesuche 24/7",
       fr: "Médecin & Urgences Près de Vous à Marbella | Visite Hôtel 24/7",
@@ -1789,7 +1789,7 @@ export const CITIES: City[] = [
       nl: "Arts & Spoedzorg in de Buurt in Marbella | Hotelarts 24/7",
     },
     metaDesc: {
-      en: "Urgent care near you in Marbella & Puerto Banús. English-speaking private GP visits your hotel room or villa 24/7 in 30–60 min. Travel insurance reports & prescriptions.",
+      en: "24/7 urgent care & English-speaking doctor in Marbella & Puerto Banús. Private GP visits your hotel, Airbnb or villa in 30–60 min. Insurance reports & prescriptions.",
       es: "¿Buscas un médico cerca de ti en Marbella? Médicos privados visitan tu hotel o apartamento 24/7 en 30–60 min. Informes médicos para seguros.",
       de: "Arzt in Ihrer Nähe in Marbella. Deutsch- und englischsprachige Privatärzte besuchen Ihr Hotel oder Apartment 24/7 in 30–60 Min. Versicherungsberichte.",
       fr: "Médecin près de chez vous à Marbella. Médecins privés visitant votre chambre d'hôtel ou appartement 24h/24 en 30–60 min. Factures assurance.",
@@ -1802,7 +1802,7 @@ export const CITIES: City[] = [
       nl: "Arts in de buurt nodig in Marbella? Meertalige privéartsen bezoeken uw hotel of appartement 24/7 binnen 30–60 min. Factuur voor verzekering.",
     },
     h1: {
-      en: "Private Doctor & Urgent Care in Marbella — Hotel & Villa Visits",
+      en: "24/7 Urgent Care & English-Speaking Doctor in Marbella — Hotel & Villa Visits",
       es: "Médico Privado y Urgencias en Marbella — Visitas a Hotel y Domicilio",
       de: "Privatarzt & Notfallversorgung in Marbella — Hotelbesuche 24/7",
       fr: "Médecin Privé & Soins d'Urgence à Marbella — Visites Hôtel",
@@ -1846,7 +1846,7 @@ export const CITIES: City[] = [
       nl: "Snelle doktersvisites aan hotels en appartementen in Fuengirola, Los Boliches, Torreblanca, Carvajal en Miramar binnen 30–60 min (€130 dag / €140 nacht & weekend). Alleen een recept nodig? Ontvang binnen 15 min een officieel Spaans QR-recept op uw telefoon.",
     },
     metaTitle: {
-      en: "Doctor & Urgent Care Near You in Fuengirola | Hotel Visits 24/7",
+      en: "24/7 Urgent Care & English-Speaking Doctor in Fuengirola | Hotel Visits",
       es: "Médico y Urgencias Cerca de Ti en Fuengirola | Visitas a Hotel 24/7",
       de: "Arzt & Notfalldienst in Ihrer Nähe in Fuengirola | Hotelbesuche 24/7",
       fr: "Médecin & Urgences Près de Vous à Fuengirola | Visite Hôtel 24/7",
@@ -1859,7 +1859,7 @@ export const CITIES: City[] = [
       nl: "Arts & Spoedzorg in de Buurt in Fuengirola | Hotelarts 24/7",
     },
     metaDesc: {
-      en: "Urgent care near you in Fuengirola & Los Boliches. English-speaking private doctors visit your hotel or apartment 24/7 in 30–60 min. Fast response medical care.",
+      en: "24/7 urgent care & English-speaking doctor in Fuengirola & Los Boliches. Private GP visits your hotel, Airbnb or apartment in 30–60 min. Fast medical care.",
       es: "¿Buscas un médico cerca de ti en Fuengirola? Médicos privados visitan tu hotel o apartamento 24/7 en 30–60 min. Informes médicos para seguros.",
       de: "Arzt in Ihrer Nähe in Fuengirola. Deutsch- und englischsprachige Privatärzte besuchen Ihr Hotel oder Apartment 24/7 in 30–60 Min. Versicherungsberichte.",
       fr: "Médecin près de chez vous à Fuengirola. Médecins privés visitant votre chambre d'hôtel ou appartement 24h/24 en 30–60 min. Factures assurance.",
@@ -1872,7 +1872,7 @@ export const CITIES: City[] = [
       nl: "Arts in de buurt nodig in Fuengirola? Meertalige privéartsen bezoeken uw hotel of appartement 24/7 binnen 30–60 min. Factuur voor verzekering.",
     },
     h1: {
-      en: "Private Doctor & Urgent Care in Fuengirola — Hotel Visits",
+      en: "24/7 Urgent Care & English-Speaking Doctor in Fuengirola — Hotel Visits",
       es: "Médico Privado y Urgencias en Fuengirola — Visitas a Hotel y Domicilio",
       de: "Privatarzt & Notfallversorgung in Fuengirola — Hotelbesuche 24/7",
       fr: "Médecin Privé & Soins d'Urgence à Fuengirola — Visites Hôtel",
@@ -1916,7 +1916,7 @@ export const CITIES: City[] = [
       nl: "24/7 doktersvisites direct in uw hotelkamer of appartement in Benalmádena Costa, Puerto Marina, Arroyo de la Miel, Torrequebrada en Benalmádena Pueblo binnen 30–60 min (€130 dag / €140 nacht & weekend). Of ontvang binnen 15 min online een officieel Spaans QR-recept.",
     },
     metaTitle: {
-      en: "Doctor & Urgent Care Near You in Benalmádena | Hotel Visits 24/7",
+      en: "24/7 Urgent Care & English-Speaking Doctor in Benalmádena | Hotel Visits",
       es: "Médico y Urgencias Cerca de Ti en Benalmádena | Visitas a Hotel 24/7",
       de: "Arzt & Notfalldienst in Ihrer Nähe in Benalmádena | Hotelbesuche 24/7",
       fr: "Médecin & Urgences Près de Vous à Benalmádena | Visite Hôtel 24/7",
@@ -1929,7 +1929,7 @@ export const CITIES: City[] = [
       nl: "Arts & Spoedzorg in de Buurt in Benalmádena | Hotelarts 24/7",
     },
     metaDesc: {
-      en: "Urgent care near you in Benalmádena Costa & Arroyo de la Miel. English-speaking private GP visits your hotel or apartment 24/7 in 30–60 min. Insurance reports.",
+      en: "24/7 urgent care & English-speaking doctor in Benalmádena Costa & Arroyo de la Miel. Private GP visits your hotel, Airbnb or apartment in 30–60 min.",
       es: "¿Buscas un médico cerca de ti en Benalmádena? Médicos privados visitan tu hotel o apartamento 24/7 en 30–60 min. Informes médicos para seguros.",
       de: "Arzt in Ihrer Nähe in Benalmádena. Deutsch- und englischsprachige Privatärzte besuchen Ihr Hotel oder Apartment 24/7 in 30–60 Min. Versicherungsberichte.",
       fr: "Médecin près de chez vous à Benalmádena. Médecins privés visitant votre chambre d'hôtel ou appartement 24h/24 en 30–60 min. Factures assurance.",
@@ -1942,7 +1942,7 @@ export const CITIES: City[] = [
       nl: "Arts in de buurt nodig in Benalmádena? Meertalige privéartsen bezoeken uw hotel of appartement 24/7 binnen 30–60 min. Factuur voor verzekering.",
     },
     h1: {
-      en: "Private Doctor & Urgent Care in Benalmádena — Hotel Visits",
+      en: "24/7 Urgent Care & English-Speaking Doctor in Benalmádena — Hotel Visits",
       es: "Médico Privado y Urgencias en Benalmádena — Visitas a Hotel y Domicilio",
       de: "Privatarzt & Notfallversorgung in Benalmádena — Hotelbesuche 24/7",
       fr: "Médecin Privé & Soins d'Urgence à Benalmádena — Visites Hôtel",
@@ -1986,7 +1986,7 @@ export const CITIES: City[] = [
       nl: "24/7 doktersvisites aan hotels in Torremolinos, La Carihuela, El Bajondillo, Playamar en Los Álamos binnen 30–60 min (€130 dag / €140 nacht & weekend). Of ontvang binnen 15 min een officieel Spaans QR-recept op uw telefoon.",
     },
     metaTitle: {
-      en: "Doctor & Urgent Care Near You in Torremolinos | Hotel Visits 24/7",
+      en: "24/7 Urgent Care & English-Speaking Doctor in Torremolinos | Hotel Visits",
       es: "Médico y Urgencias Cerca de Ti en Torremolinos | Visitas a Hotel 24/7",
       de: "Arzt & Notfalldienst in Ihrer Nähe in Torremolinos | Hotelbesuche 24/7",
       fr: "Médecin & Urgences Près de Vous à Torremolinos | Visite Hôtel 24/7",
@@ -1999,7 +1999,7 @@ export const CITIES: City[] = [
       nl: "Arts & Spoedzorg in de Buurt in Torremolinos | Hotelarts 24/7",
     },
     metaDesc: {
-      en: "Urgent care near you in Torremolinos & La Carihuela. English-speaking private doctors visit your hotel or apartment 24/7 in 30–60 min. Fast professional care.",
+      en: "24/7 urgent care & English-speaking doctor in Torremolinos & La Carihuela. Private GP visits your hotel, Airbnb or apartment in 30–60 min. Fast medical care.",
       es: "¿Buscas un médico cerca de ti en Torremolinos? Médicos privados visitan tu hotel o apartamento 24/7 en 30–60 min. Informes médicos para seguros.",
       de: "Arzt in Ihrer Nähe in Torremolinos. Deutsch- und englischsprachige Privatärzte besuchen Ihr Hotel oder Apartment 24/7 in 30–60 Min. Versicherungsberichte.",
       fr: "Médecin près de chez vous à Torremolinos. Médecins privés visitant votre chambre d'hôtel ou appartement 24h/24 en 30–60 min. Factures assurance.",
@@ -2012,7 +2012,7 @@ export const CITIES: City[] = [
       nl: "Arts in de buurt nodig in Torremolinos? Meertalige privéartsen bezoeken uw hotel of appartement 24/7 binnen 30–60 min. Factuur voor verzekering.",
     },
     h1: {
-      en: "Private Doctor & Urgent Care in Torremolinos — Hotel Visits",
+      en: "24/7 Urgent Care & English-Speaking Doctor in Torremolinos — Hotel Visits",
       es: "Médico Privado y Urgencias en Torremolinos — Visitas a Hotel y Domicilio",
       de: "Privatarzt & Notfallversorgung in Torremolinos — Hotelbesuche 24/7",
       fr: "Médecin Privé & Soins d'Urgence à Torremolinos — Visites Hôtel",
@@ -2056,7 +2056,7 @@ export const CITIES: City[] = [
       nl: "24/7 Online Doktersconsult & Officieel Spaans QR-Recept voor toeristen in Nerja, Frigiliana en Torrox. Snelle hulp via WhatsApp — geldig bij alle apotheken in Nerja.",
     },
     metaTitle: {
-      en: "Online Doctor & Official QR Prescription in Nerja 24/7",
+      en: "24/7 English-Speaking Online Doctor & QR Prescription in Nerja",
       es: "Médico Online y Receta Oficial QR en Nerja 24/7",
       de: "Online-Arzt & Offizielles QR-Rezept in Nerja 24/7",
       fr: "Médecin en Ligne & Ordonnance Officielle QR à Nerja 24/7",
@@ -2069,7 +2069,7 @@ export const CITIES: City[] = [
       nl: "Online Arts & Officieel QR-Recept in Nerja 24/7",
     },
     metaDesc: {
-      en: "Need a doctor or prescription in Nerja? 24/7 online consultation with an English-speaking doctor in Spain. Receive an Official Spanish QR Prescription valid at all Nerja pharmacies.",
+      en: "Need an English-speaking doctor or prescription in Nerja? 24/7 online consultation with a doctor in Spain. Official Spanish QR Prescription valid at all Nerja pharmacies.",
       es: "¿Necesitas médico o receta en Nerja? Consulta médica online 24/7 con médico colegiado. Recibe tu Receta Electrónica Oficial con QR válida en todas las farmacias de Nerja.",
       de: "Brauchen Sie einen Arzt oder ein Rezept in Nerja? 24/7 Online-Konsultation mit einem Arzt in Spanien. Offizielles spanisches QR-Rezept für alle Apotheken in Nerja.",
       fr: "Besoin d'un médecin ou d'une ordonnance à Nerja ? Téléconsultation 24h/24 avec un médecin en Espagne. Ordonnance officielle QR valable dans toutes les pharmacies de Nerja.",
@@ -2082,7 +2082,7 @@ export const CITIES: City[] = [
       nl: "Arts of recept nodig in Nerja? 24/7 online consult met een arts in Spanje. Ontvang een officieel Spaans QR-recept geldig bij alle apotheken in Nerja.",
     },
     h1: {
-      en: "Online Doctor & Official Spanish QR Prescription in Nerja — 24/7",
+      en: "24/7 English-Speaking Online Doctor & Official Spanish QR Prescription in Nerja",
       es: "Médico Online y Receta Electrónica Oficial QR en Nerja — 24/7",
       de: "Online-Arzt & Offizielles Spanisches QR-Rezept in Nerja — 24/7",
       fr: "Médecin en Ligne & Ordonnance Officielle QR à Nerja — 24/7",
@@ -2126,7 +2126,7 @@ export const CITIES: City[] = [
       nl: "24/7 doktersvisites binnen 30–60 min aan hotels, resorts en villa's in Estepona Centrum, Haven van Estepona, New Golden Mile, Cancelada en Selwo (vast tarief €140). Of ontvang binnen 15 min een officieel Spaans QR-recept op uw telefoon.",
     },
     metaTitle: {
-      en: "Doctor & Urgent Care Near You in Estepona | Hotel Visits 24/7",
+      en: "24/7 Urgent Care & English-Speaking Doctor in Estepona | Hotel Visits",
       es: "Médico y Urgencias Cerca de Ti en Estepona | Visitas a Hotel 24/7",
       de: "Arzt & Notfalldienst in Ihrer Nähe in Estepona | Hotelbesuche 24/7",
       fr: "Médecin & Urgences Près de Vous à Estepona | Visite Hôtel 24/7",
@@ -2139,7 +2139,7 @@ export const CITIES: City[] = [
       nl: "Arts & Spoedzorg in de Buurt in Estepona | Hotelarts 24/7",
     },
     metaDesc: {
-      en: "Urgent care near you in Estepona & New Golden Mile. English-speaking private doctors visit your hotel room or villa 24/7 in 30–60 min. Fast response.",
+      en: "24/7 urgent care & English-speaking doctor in Estepona & New Golden Mile. Private GP visits your hotel, Airbnb or villa in 30–60 min. Insurance reports & prescriptions.",
       es: "¿Buscas un médico cerca de ti en Estepona? Médicos privados visitan tu hotel o apartamento 24/7 en 30–60 min. Informes médicos para seguros.",
       de: "Arzt in Ihrer Nähe in Estepona. Deutsch- und englischsprachige Privatärzte besuchen Ihr Hotel oder Apartment 24/7 in 30–60 Min. Versicherungsberichte.",
       fr: "Médecin près de chez vous à Estepona. Médecins privés visitant votre chambre d'hôtel ou appartement 24h/24 en 30–60 min. Factures assurance.",
@@ -2152,7 +2152,7 @@ export const CITIES: City[] = [
       nl: "Arts in de buurt nodig in Estepona? Meertalige privéartsen bezoeken uw hotel of appartement 24/7 binnen 30–60 min. Factuur voor verzekering.",
     },
     h1: {
-      en: "Private Doctor & Urgent Care in Estepona — Hotel & Villa Visits",
+      en: "24/7 Urgent Care & English-Speaking Doctor in Estepona — Hotel & Villa Visits",
       es: "Médico Privado y Urgencias en Estepona — Visitas a Hotel y Domicilio",
       de: "Privatarzt & Notfallversorgung in Estepona — Hotelbesuche 24/7",
       fr: "Médecin Privé & Soins d'Urgence à Estepona — Visites Hôtel",
@@ -2196,7 +2196,7 @@ export const CITIES: City[] = [
       nl: "24/7 doktersvisites aan hotels en villa's in Mijas Costa, La Cala de Mijas, Calahonda, Riviera del Sol en Mijas Pueblo binnen 30–60 min (€130 dag / €140 nacht & weekend). Of ontvang binnen 15 min een officieel Spaans QR-recept op uw telefoon.",
     },
     metaTitle: {
-      en: "Doctor & Urgent Care Near You in Mijas | Hotel Visits 24/7",
+      en: "24/7 Urgent Care & English-Speaking Doctor in Mijas | Hotel Visits",
       es: "Médico y Urgencias Cerca de Ti en Mijas | Visitas a Hotel 24/7",
       de: "Arzt & Notfalldienst in Ihrer Nähe in Mijas | Hotelbesuche 24/7",
       fr: "Médecin & Urgences Près de Vous à Mijas | Visite Hôtel 24/7",
@@ -2209,7 +2209,7 @@ export const CITIES: City[] = [
       nl: "Arts & Spoedzorg in de Buurt in Mijas | Hotelarts 24/7",
     },
     metaDesc: {
-      en: "Urgent care near you in Mijas Costa, La Cala & Calahonda. English-speaking private doctors visit your hotel, apartment or villa 24/7 in 30–60 min.",
+      en: "24/7 urgent care & English-speaking doctor in Mijas Costa, La Cala & Calahonda. Private GP visits your hotel, Airbnb or villa in 30–60 min. Insurance reports.",
       es: "¿Buscas un médico cerca de ti en Mijas? Médicos privados visitan tu hotel o apartamento 24/7 en 30–60 min. Informes médicos para seguros.",
       de: "Arzt in Ihrer Nähe in Mijas. Deutsch- und englischsprachige Privatärzte besuchen Ihr Hotel oder Apartment 24/7 in 30–60 Min. Versicherungsberichte.",
       fr: "Médecin près de chez vous à Mijas. Médecins privés visitant votre chambre d'hôtel ou appartement 24h/24 en 30–60 min. Factures assurance.",
@@ -2222,7 +2222,7 @@ export const CITIES: City[] = [
       nl: "Arts in de buurt nodig in Mijas? Meertalige privéartsen bezoeken uw hotel of appartement 24/7 binnen 30–60 min. Factuur voor verzekering.",
     },
     h1: {
-      en: "Private Doctor & Urgent Care in Mijas — Hotel & Home Visits",
+      en: "24/7 Urgent Care & English-Speaking Doctor in Mijas — Hotel & Home Visits",
       es: "Médico Privado y Urgencias en Mijas — Visitas a Hotel y Domicilio",
       de: "Privatarzt & Notfallversorgung in Mijas — Hotelbesuche 24/7",
       fr: "Médecin Privé & Soins d'Urgence à Mijas — Visites Hôtel",
