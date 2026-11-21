@@ -132,6 +132,7 @@ export default function Header({ locale = "en", alternateUrls }: HeaderProps) {
     ],
     es: [
       { href: "/es#services", label: "Servicios" },
+      { href: "/es/receta-medica-online-espana-qr", label: "Recetas" },
       { href: "/es#areas", label: "Zonas" },
       { href: "/es/blog", label: "Blog" },
       { href: "/colaboradores", label: "Colaboradores" },
@@ -139,6 +140,7 @@ export default function Header({ locale = "en", alternateUrls }: HeaderProps) {
     ],
     de: [
       { href: "/de#services", label: "Leistungen" },
+      { href: "/de/rezept-spanien-online-qr", label: "Rezepte" },
       { href: "/de#areas", label: "Gebiete" },
       { href: "/de/blog", label: "Blog" },
       { href: "/colaboradores", label: "Partner" },
@@ -146,6 +148,7 @@ export default function Header({ locale = "en", alternateUrls }: HeaderProps) {
     ],
     fr: [
       { href: "/fr#services", label: "Services" },
+      { href: "/fr/ordonnance-espagne-en-ligne-qr", label: "Ordonnances" },
       { href: "/fr#areas", label: "Zones" },
       { href: "/fr/blog", label: "Blog" },
       { href: "/colaboradores", label: "Partenaires" },
@@ -153,6 +156,7 @@ export default function Header({ locale = "en", alternateUrls }: HeaderProps) {
     ],
     fi: [
       { href: "/fi#services", label: "Palvelut" },
+      { href: "/fi/resepti-espanja-online-qr", label: "Reseptit" },
       { href: "/fi#areas", label: "Alueet" },
       { href: "/fi/blog", label: "Blogi" },
       { href: "/colaboradores", label: "Yhteistyö" },
@@ -160,6 +164,7 @@ export default function Header({ locale = "en", alternateUrls }: HeaderProps) {
     ],
     ar: [
       { href: "/ar#services", label: "الخدمات" },
+      { href: "/ar/wasfa-tibbiya-isbania-qr", label: "وصفة طبية" },
       { href: "/ar#areas", label: "المناطق" },
       { href: "/ar/blog", label: "المدونة" },
       { href: "/colaboradores", label: "الشركاء" },
@@ -167,6 +172,7 @@ export default function Header({ locale = "en", alternateUrls }: HeaderProps) {
     ],
     no: [
       { href: "/no#services", label: "Tjenester" },
+      { href: "/no/resept-spania-online-qr", label: "Resept" },
       { href: "/no#areas", label: "Områder" },
       { href: "/no/blog", label: "Blogg" },
       { href: "/colaboradores", label: "Partnere" },
@@ -174,6 +180,7 @@ export default function Header({ locale = "en", alternateUrls }: HeaderProps) {
     ],
     da: [
       { href: "/da#services", label: "Ydelser" },
+      { href: "/da/recept-spanien-online-qr", label: "Recept" },
       { href: "/da#areas", label: "Områder" },
       { href: "/da/blog", label: "Blog" },
       { href: "/colaboradores", label: "Partnere" },
@@ -181,6 +188,7 @@ export default function Header({ locale = "en", alternateUrls }: HeaderProps) {
     ],
     sv: [
       { href: "/sv#services", label: "Tjänster" },
+      { href: "/sv/recept-spanien-online-qr", label: "Recept" },
       { href: "/sv#areas", label: "Områden" },
       { href: "/sv/blog", label: "Blogg" },
       { href: "/colaboradores", label: "Partners" },
@@ -188,6 +196,7 @@ export default function Header({ locale = "en", alternateUrls }: HeaderProps) {
     ],
     ru: [
       { href: "/ru#services", label: "Услуги" },
+      { href: "/ru/recept-ispaniya-online-qr", label: "Рецепты" },
       { href: "/ru#areas", label: "Зоны" },
       { href: "/ru/blog", label: "Блог" },
       { href: "/colaboradores", label: "Партнерам" },
@@ -195,6 +204,7 @@ export default function Header({ locale = "en", alternateUrls }: HeaderProps) {
     ],
     nl: [
       { href: "/nl#services", label: "Diensten" },
+      { href: "/nl/recept-spanje-online-qr", label: "Recepten" },
       { href: "/nl#areas", label: "Gebieden" },
       { href: "/nl/blog", label: "Blog" },
       { href: "/colaboradores", label: "Partners" },
