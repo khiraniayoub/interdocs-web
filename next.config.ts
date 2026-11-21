@@ -12,6 +12,20 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
   },
+  async redirects() {
+    return [
+      {
+        source: "/no/blog/sv%C3%B8mmeore-orebetennelse-costa-del-sol",
+        destination: "/no/blog/svommeore-orebetennelse-costa-del-sol",
+        permanent: true,
+      },
+      {
+        source: "/no/blog/svømmeore-orebetennelse-costa-del-sol",
+        destination: "/no/blog/svommeore-orebetennelse-costa-del-sol",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { PHONE_NUMBER, PHONE_URL } from "@/data/content";
+import { PHONE_NUMBER, PHONE_URL, CITIES, type Locale } from "@/data/content";
 import {
   PRESCRIPTION_PAGES,
+  getPrescriptionHubHref,
   type PrescriptionPageData,
 } from "@/data/prescriptions";
 
@@ -45,8 +46,10 @@ const COMMON_EVALUATIONS = [
 export default function PrescriptionLanding({
   data,
 }: PrescriptionLandingProps) {
+  const locale: Locale = data.locale || "en";
+  const homeHref = locale === "en" ? "/" : `/${locale}`;
   const otherDestinations = PRESCRIPTION_PAGES.filter(
-    (p) => p.slug !== data.slug
+    (p) => (!p.locale || p.locale === "en") && !(p.slug === data.slug && locale === "en")
   );
 
   const waHref = `https://wa.me/34637255224?text=${encodeURIComponent(
@@ -71,18 +74,18 @@ export default function PrescriptionLanding({
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-300/90 mb-6"
           >
-            <Link href="/" className="hover:text-white transition-colors">
+            <Link href={homeHref} className="hover:text-white transition-colors">
               Home
             </Link>
             <span aria-hidden="true">/</span>
             {data.isHub ? (
               <span className="text-amber-300 font-600">
-                Online Prescription Spain
+                {data.h1}
               </span>
             ) : (
               <>
                 <Link
-                  href="/online-prescription-spain"
+                  href={getPrescriptionHubHref(locale)}
                   className="hover:text-white transition-colors"
                 >
                   Online Prescription Spain
@@ -363,7 +366,7 @@ export default function PrescriptionLanding({
           <h2 className="text-lg sm:text-xl font-800 text-slate-900 mb-4">
             Online Prescriptions Across Spain — Other Popular Destinations
           </h2>
-          <div className="flex flex-wrap gap-2.5 mb-8">
+          <div className="flex flex-wrap gap-2.5 mb-6">
             {otherDestinations.map((dest) => (
               <Link
                 key={dest.slug}
@@ -375,6 +378,22 @@ export default function PrescriptionLanding({
                   : `💊 Prescription in ${dest.locationName}`}
               </Link>
             ))}
+          </div>
+
+          <div className="flex flex-wrap gap-2 mb-8">
+            {CITIES.map((c) => {
+              const cSlug = c.localeSlugs[locale] || c.localeSlugs.en;
+              const cHref = locale === "en" ? `/${cSlug}` : `/${locale}/${cSlug}`;
+              return (
+                <Link
+                  key={c.slug}
+                  href={cHref}
+                  className="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-[#0A6EBD] hover:text-[#0A6EBD] text-slate-700 text-xs sm:text-sm font-600 transition-colors"
+                >
+                  🏨 {c.name}
+                </Link>
+              );
+            })}
           </div>
 
           <div className="rounded-2xl bg-gradient-to-r from-[#0A6EBD] to-[#085a99] text-white p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-lg">
@@ -402,7 +421,7 @@ export default function PrescriptionLanding({
                 💬 WhatsApp Now
               </a>
               <Link
-                href="/"
+                href={homeHref}
                 className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-700 text-sm transition-colors"
               >
                 🏨 Costa del Sol Hotel Visits →

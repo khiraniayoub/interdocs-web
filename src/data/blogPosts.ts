@@ -934,7 +934,7 @@ export const BLOG_POSTS: BlogPost[] = [
     "fr": "otite-du-baigneur-douleur-oreille-costa-del-sol",
     "fi": "uimarin-korvatulehdus-hoito-costa-del-sol",
     "ar": "iltihab-udhun-alsibahah-costa-del-sol",
-    "no": "svømmeore-orebetennelse-costa-del-sol",
+    "no": "svommeore-orebetennelse-costa-del-sol",
     "da": "svommore-orebetaendelse-costa-del-sol",
     "sv": "simmarora-oroninflammation-costa-del-sol",
       ru: "otit-kupalshchika-bol-v-uhe-costa-del-sol",

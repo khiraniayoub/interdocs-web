@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
 import { CITIES, BLOG_POSTS, LOCALES, SITE_URL } from "@/data/content";
-import { PRESCRIPTION_PAGES } from "@/data/prescriptions";
+import { PRESCRIPTION_PAGES, getPrescriptionHubHref } from "@/data/prescriptions";
 
 const BASE_URL = SITE_URL;
-const SITE_LAST_MODIFIED = new Date("2026-11-20T23:00:00Z");
+const SITE_LAST_MODIFIED = new Date("2026-11-21T19:00:00Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
@@ -34,13 +34,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // ── English Online Prescription Pages (All Spain Hub + Top Destinations) ──
+  // ── Online Prescription Pages (All Spain Hubs across 11 locales + English Destinations) ──
+  const rxHubLanguages: Record<string, string> = {};
+  for (const loc of LOCALES) {
+    rxHubLanguages[loc] = `${BASE_URL}${getPrescriptionHubHref(loc)}`;
+  }
+
   for (const page of PRESCRIPTION_PAGES) {
+    const loc = page.locale || "en";
+    const url =
+      loc === "en"
+        ? `${BASE_URL}/${page.slug}`
+        : `${BASE_URL}/${loc}/${page.slug}`;
     entries.push({
-      url: `${BASE_URL}/${page.slug}`,
+      url,
       lastModified: SITE_LAST_MODIFIED,
       changeFrequency: "weekly",
-      priority: page.isHub ? 0.92 : 0.85,
+      priority: page.isHub ? (loc === "en" ? 0.92 : 0.88) : 0.85,
+      ...(page.isHub ? { alternates: { languages: rxHubLanguages } } : {}),
     });
   }
 

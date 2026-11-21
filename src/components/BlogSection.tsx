@@ -504,15 +504,21 @@ export default function BlogSection({
                 💊 Online Prescription Spain (QR Code):
               </p>
               <div className="flex flex-wrap gap-1.5">
-                {PRESCRIPTION_PAGES.map((p) => (
-                  <Link
-                    key={p.slug}
-                    href={`/${p.slug}`}
-                    className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-[#0A6EBD] hover:text-[#0A6EBD] font-600 transition-colors"
-                  >
-                    {p.isHub ? "All Spain (QR)" : p.locationName}
-                  </Link>
-                ))}
+                {PRESCRIPTION_PAGES.filter(
+                  (p) => !p.locale || p.locale === "en" || p.locale === locale
+                ).map((p) => {
+                  const pLoc = p.locale || "en";
+                  const pHref = pLoc === "en" ? `/${p.slug}` : `/${pLoc}/${p.slug}`;
+                  return (
+                    <Link
+                      key={`${pLoc}-${p.slug}`}
+                      href={pHref}
+                      className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-[#0A6EBD] hover:text-[#0A6EBD] font-600 transition-colors"
+                    >
+                      {p.isHub ? `All Spain (${pLoc.toUpperCase()} QR)` : p.locationName}
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </div>

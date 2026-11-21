@@ -1,3 +1,5 @@
+import type { Locale } from "./content";
+
 export interface PrescriptionFaq {
   q: string;
   a: string;
@@ -5,6 +7,7 @@ export interface PrescriptionFaq {
 
 export interface PrescriptionPageData {
   slug: string;
+  locale?: Locale;
   isHub?: boolean;
   locationName: string;
   regionLabel: string;
@@ -21,6 +24,26 @@ export interface PrescriptionPageData {
   pharmacyGuideTitle: string;
   pharmacyGuideText: string;
   faqs: PrescriptionFaq[];
+}
+
+export const PRESCRIPTION_HUB_SLUGS: Record<Locale, string> = {
+  en: "online-prescription-spain",
+  es: "receta-medica-online-espana-qr",
+  de: "rezept-spanien-online-qr",
+  fr: "ordonnance-espagne-en-ligne-qr",
+  fi: "resepti-espanja-online-qr",
+  ar: "wasfa-tibbiya-isbania-qr",
+  no: "resept-spania-online-qr",
+  da: "recept-spanien-online-qr",
+  sv: "recept-spanien-online-qr",
+  ru: "recept-ispaniya-online-qr",
+  nl: "recept-spanje-online-qr",
+};
+
+export function getPrescriptionHubHref(locale: Locale): string {
+  return locale === "en"
+    ? `/${PRESCRIPTION_HUB_SLUGS.en}`
+    : `/${locale}/${PRESCRIPTION_HUB_SLUGS[locale]}`;
 }
 
 export const PRESCRIPTION_PAGES: PrescriptionPageData[] = [
@@ -605,11 +628,673 @@ export const PRESCRIPTION_PAGES: PrescriptionPageData[] = [
       },
     ],
   },
+
+  // ── 10 Localized All-Spain Master Prescription Hubs ──────────────────────
+  {
+    slug: "receta-medica-online-espana-qr",
+    locale: "es",
+    isHub: true,
+    locationName: "España",
+    regionLabel: "Península, Islas Baleares, Islas Canarias y Costa del Sol",
+    metaTitle: "Receta Médica Online en España (Código QR) | Médico por WhatsApp 24/7",
+    metaDescription:
+      "¿Necesitas antibióticos, un inhalador o perdiste tu medicación de vacaciones en España? Teleconsulta médica rápida (90€) con médico colegiado y Receta Electrónica Oficial con código QR válida en las 22.000+ farmacias de España.",
+    keywords: [
+      "receta medica online espana",
+      "receta electronica privada qr espana",
+      "conseguir receta antibiotico espana",
+      "medico online receta al instante espana",
+      "olvide mi medicacion de vacaciones espana",
+      "receta monurol infeccion orina online",
+      "receta ventolin inhalador espana",
+    ],
+    badge: "🇪🇸 TODA ESPAÑA · RECETA ELECTRÓNICA OFICIAL (CÓDIGO QR)",
+    h1: "Teleconsulta Médica Online y Receta Electrónica Oficial con Código QR en Toda España",
+    heroSubtitle:
+      "¿Necesitas antibióticos para una infección de orina u otitis, reponer un inhalador o continuar tu medicación habitual olvidada en cualquier punto de España? Escríbenos por WhatsApp 24/7 y un médico colegiado en España te contactará en minutos para valorar tu caso y enviarte tu Receta Electrónica Oficial con código QR aceptada en las más de 22.000 farmacias del país.",
+    localIntroTitle: "Por Qué las Farmacias en España No Pueden Vender Antibióticos ni Medicación sin Receta Española",
+    localIntroParagraphs: [
+      "Según la normativa farmacéutica española, las farmacias tienen estrictamente prohibido dispensar antibióticos (como Monurol/Fosfomicina, Amoxicilina o Cetraxal), inhaladores para el asma (Ventolin/Salbutamol) o medicación crónica sin una receta médica oficial emitida por un médico colegiado en España.",
+      "Además, las recetas emitidas fuera de la Unión Europea (Reino Unido tras el Brexit, EE. UU., Latinoamérica o Suiza) no son válidas en las farmacias españolas. En lugar de perder horas en la sala de espera de un hospital o centro de salud, nuestra coordinación médica 24/7 te conecta por teléfono o WhatsApp con un médico colegiado en España.",
+    ],
+    areasServed: [
+      "Marbella y Costa del Sol",
+      "Málaga",
+      "Tenerife",
+      "Gran Canaria",
+      "Lanzarote",
+      "Mallorca",
+      "Ibiza",
+      "Benidorm y Costa Blanca",
+      "Madrid",
+      "Barcelona",
+      "Valencia",
+      "Sevilla",
+    ],
+    airportNote:
+      "¿Maleta extraviada o medicación olvidada al aterrizar en Málaga (AGP), Madrid-Barajas (MAD), Barcelona-El Prat (BCN), Palma de Mallorca (PMI), Tenerife Sur (TFS) o Gran Canaria (LPA)? Envía una foto de tu caja o informe médico por WhatsApp para una valoración rápida.",
+    pharmacyGuideTitle: "Cómo Retirar tu Medicación con el Código QR en Cualquier Farmacia de España",
+    pharmacyGuideText:
+      "Todas las farmacias de España (incluidas las Farmacias de Guardia 24 horas en noches, domingos y festivos) están conectadas al sistema oficial de receta privada electrónica. Solo tienes que mostrar el código QR desde la pantalla de tu móvil junto con tu DNI o pasaporte para retirar tu medicación al instante.",
+    faqs: [
+      {
+        q: "¿Puedo comprar antibióticos o un inhalador sin receta en una farmacia de España?",
+        a: "No. En España todos los antibióticos orales, gotas antibióticas para oídos/ojos e inhaladores requieren valoración médica y una receta oficial española antes de su dispensación en farmacia.",
+      },
+      {
+        q: "¿Cómo funciona la teleconsulta por WhatsApp y el envío de la receta QR?",
+        a: "Nos escribes por WhatsApp indicando tu ubicación en España y tus síntomas o medicación. Te confirmamos disponibilidad y la tarifa cerrada (90€) de antemano. A continuación, el médico colegiado te contacta directamente para realizar la valoración clínica y enviarte la Receta Electrónica Oficial con código QR al móvil.",
+      },
+      {
+        q: "¿Es válida la receta QR en Canarias, Baleares y cualquier farmacia de guardia 24h?",
+        a: "Sí. El código QR de receta médica privada oficial tiene validez legal en las más de 22.000 farmacias de toda España: Península, Islas Baleares e Islas Canarias, las 24 horas del día.",
+      },
+      {
+        q: "¿Qué medicamentos NO se pueden recetar mediante consulta online?",
+        a: "Por normativa sanitaria y seguridad clínica, no se recetan a distancia psicotrópicos, estupefacientes, opioides fuertes (tramadol, codeína), benzodiacepinas (diazepam, lorazepam, alprazolam), somníferos (zolpidem) ni estimulantes para TDAH.",
+      },
+      {
+        q: "¿Esta teleconsulta express incluye informe médico?",
+        a: "No. Esta teleconsulta rápida está enfocada exclusivamente en la valoración clínica y la emisión inmediata de tu Receta Electrónica Oficial Española (código QR) para retirar tu medicación en farmacia.",
+      },
+    ],
+  },
+  {
+    slug: "rezept-spanien-online-qr",
+    locale: "de",
+    isHub: true,
+    locationName: "Spanien",
+    regionLabel: "Festlandspanien, Mallorca, Kanarische Inseln & Costa del Sol",
+    metaTitle: "Rezept in Spanien Online (QR-Code) | Deutscher & Englischer Arzt per WhatsApp",
+    metaDescription:
+      "Antibiotika, Asthmaspray oder vergessene Medikamente im Spanien-Urlaub benötigt? Schnelle Online-Arztkonsultation (90€) per WhatsApp und offizielles spanisches QR-Rezept für alle 22.000+ Apotheken (Farmacias).",
+    keywords: [
+      "rezept spanien online",
+      "antibiotika spanien apotheke rezept",
+      "arzt spanien online rezept qr",
+      "medikamente vergessen urlaub spanien",
+      "blasenentzündung antibiotika spanien",
+      "rezept mallorca teneriffa gran canaria",
+      "spanisches e-rezept qr code",
+    ],
+    badge: "🇪🇸 GANZ SPANIEN · OFFIZIELLES SPANISCHES E-REZEPT (QR-CODE)",
+    h1: "Online-Arztkonsultation & Offizielles Spanisches QR-Rezept in Ganz Spanien",
+    heroSubtitle:
+      "Benötigen Sie im Spanien-Urlaub ein Antibiotikum bei Blasen- oder Ohrenentzündung, ein neues Asthmaspray oder Ersatz für vergessene Dauermedikamente? Schreiben Sie unserem 24/7-WhatsApp-Service: Ein in Spanien zugelassener Arzt kontaktiert Sie zeitnah zur medizinischen Abklärung und sendet Ihnen Ihr offizielles spanisches E-Rezept (QR-Code) für alle 22.000+ Apotheken in Spanien.",
+    localIntroTitle: "Warum Spanische Apotheken (Farmacias) Keine Antibiotika Ohne Spanisches Rezept Abgeben",
+    localIntroParagraphs: [
+      "In Spanien unterliegen Antibiotika (z. B. bei Harnwegsinfekten, Badeotitis oder Mandelentzündung), verschreibungspflichtige Ohren-/Augentropfen, Asthmasprays (Ventolin/Salbutamol) sowie Blutdruck- und Schilddrüsenmedikamente einer strengen Rezeptpflicht. Spanische Apotheker dürfen diese Medikamente ohne gültiges Rezept nicht frei verkaufen – selbst dann nicht, wenn Sie eine leere Medikamentenpackung aus Deutschland, Österreich oder der Schweiz vorzeigen.",
+      "Anstatt wertvolle Urlaubsstunden in überfüllten Wartezimmern zu verbringen, verbindet Sie unsere medizinische 24/7-Koordination direkt per Telefon oder WhatsApp mit einem in Spanien registrierten Arzt. Nach ärztlicher Prüfung erhalten Sie das offizielle spanische QR-Rezept direkt auf Ihr Smartphone.",
+    ],
+    areasServed: [
+      "Mallorca & Balearen",
+      "Gran Canaria",
+      "Teneriffa",
+      "Lanzarote & Fuerteventura",
+      "Marbella & Costa del Sol",
+      "Málaga & Fuengirola",
+      "Benidorm & Costa Blanca",
+      "Barcelona",
+      "Madrid",
+      "Ibiza",
+      "Alicante",
+      "Valencia",
+    ],
+    airportNote:
+      "Koffer verspätet oder Medikamente am Flughafen Palma de Mallorca (PMI), Gran Canaria (LPA), Teneriffa Süd (TFS), Málaga (AGP) oder Barcelona (BCN) vergessen? Senden Sie einfach ein Foto Ihrer Medikamentenschachtel per WhatsApp.",
+    pharmacyGuideTitle: "So Lösen Sie Ihr QR-Rezept in Jeder Spanischen Apotheke (Farmacia) Ein",
+    pharmacyGuideText:
+      "Jede Apotheke in Spanien (erkennbar am grünen Kreuz, inklusive der 24h-Notdienstapotheken / Farmacias de Guardia) akzeptiert das offizielle spanische Privat-E-Rezept. Zeigen Sie einfach den QR-Code auf Ihrem Handy zusammen mit Ihrem Personalausweis oder Reisepass vor.",
+    faqs: [
+      {
+        q: "Kann ich in Spanien Antibiotika ohne Rezept in der Apotheke kaufen?",
+        a: "Nein. Antibiotika (auch Monurol/Fosfomycin bei Blasenentzündung oder antibiotische Ohrentropfen) sowie Asthmasprays sind in Spanien streng verschreibungspflichtig und erfordern ein ärztliches Rezept.",
+      },
+      {
+        q: "Wie läuft die Online-Konsultation per WhatsApp ab?",
+        a: "Sie senden uns per WhatsApp Ihren Aufenthaltsort in Spanien sowie Ihre Symptome oder ein Foto Ihres Medikaments. Wir bestätigen Ihnen vorab transparent die Gebühr (90€). Anschließend kontaktiert Sie unser spanischer Arzt direkt zur Abklärung und stellt bei medizinischer Indikation das offizielle QR-Rezept aus.",
+      },
+      {
+        q: "Gilt das QR-Rezept auch auf Mallorca, Gran Canaria, Teneriffa und an der Costa del Sol?",
+        a: "Ja. Das offizielle spanische QR-Rezept ist landesweit in allen über 22.000 Apotheken auf dem spanischen Festland, den Balearen (Mallorca, Ibiza) und den Kanarischen Inseln gültig.",
+      },
+      {
+        q: "Welche Medikamente werden online NICHT verschrieben?",
+        a: "Gemäß den spanischen Gesundheitsvorschriften werden Betäubungsmittel, starke Opioide, Benzodiazepine (Beruhigungsmittel), starke Schlafmittel und ADHS-Stimulanzien grundsätzlich nicht per Fernbehandlung verschrieben.",
+      },
+      {
+        q: "Ist bei der 90€-Online-Konsultation ein ausführlicher Arztbericht enthalten?",
+        a: "Nein. Diese Express-Telekonsultation dient ausschließlich der schnellen ärztlichen Beurteilung und der Ausstellung Ihres offiziellen spanischen QR-Rezepts für die Apotheke.",
+      },
+    ],
+  },
+  {
+    slug: "ordonnance-espagne-en-ligne-qr",
+    locale: "fr",
+    isHub: true,
+    locationName: "Espagne",
+    regionLabel: "Espagne Continentale, Costa del Sol, Baléares & Canaries",
+    metaTitle: "Ordonnance en Espagne en Ligne (Code QR) | Médecin par WhatsApp 24/7",
+    metaDescription:
+      "Besoin d'antibiotiques, d'un inhalateur ou d'un médicament oublié en vacances en Espagne ? Téléconsultation médicale rapide (90€) et ordonnance électronique espagnole officielle (Code QR) valable dans les 22 000+ pharmacies.",
+    keywords: [
+      "ordonnance espagne en ligne",
+      "avoir une ordonnance en espagne touriste",
+      "antibiotique pharmacie espagne sans ordonnance",
+      "medecin en ligne espagne ordonnance qr",
+      "medicament oublie vacances espagne",
+      "infection urinaire antibiotique espagne",
+    ],
+    badge: "🇪🇸 TOUTE L'ESPAGNE · ORDONNANCE ÉLECTRONIQUE OFFICIELLE (CODE QR)",
+    h1: "Téléconsultation Médicale & Ordonnance Espagnole Officielle (Code QR) dans Toute l'Espagne",
+    heroSubtitle:
+      "Besoin d'un antibiotique pour une cystite ou une otite, d'un inhalateur pour l'asthme ou du renouvellement d'un traitement oublié pendant votre séjour en Espagne ? Contactez notre équipe WhatsApp 24h/24 : un médecin inscrit à l'Ordre en Espagne vous contacte rapidement pour évaluer votre situation et vous envoyer une ordonnance électronique espagnole (Code QR) acceptée dans toutes les pharmacies du pays.",
+    localIntroTitle: "Pourquoi les Pharmacies Espagnoles Refusent de Délivrer des Antibiotiques sans Ordonnance",
+    localIntroParagraphs: [
+      "La législation espagnole interdit formellement aux pharmacies (Farmacias) de délivrer des antibiotiques (infections urinaires, otites, angines), des inhalateurs (Ventoline/Salbutamol) ou des traitements chroniques sans une ordonnance médicale valide, même en cas d'urgence pendant vos vacances.",
+      "De plus, les ordonnances étrangères hors UE (Suisse, Royaume-Uni, Canada, États-Unis) ou les simples photos de boîtes ne suffisent pas en pharmacie. Plutôt que de perdre une demi-journée aux urgences d'un hôpital, notre service vous met directement en relation par téléphone ou WhatsApp avec un médecin agréé en Espagne.",
+    ],
+    areasServed: [
+      "Marbella & Costa del Sol",
+      "Málaga",
+      "Barcelone & Costa Brava",
+      "Madrid",
+      "Majorque & Ibiza",
+      "Tenerife & Grande Canarie",
+      "Benidorm & Alicante",
+      "Valence",
+      "Séville",
+      "Lanzarote",
+    ],
+    airportNote:
+      "Bagage retardé ou trousse à pharmacie oubliée à votre arrivée à Málaga (AGP), Barcelone (BCN), Madrid (MAD), Palma de Majorque (PMI) ou Tenerife (TFS) ? Envoyez la photo de votre boîte ou ordonnance habituelle sur WhatsApp.",
+    pharmacyGuideTitle: "Comment Retirer vos Médicaments avec le Code QR en Pharmacie (Farmacia)",
+    pharmacyGuideText:
+      "Présentez simplement le PDF avec le code QR officiel sur l'écran de votre téléphone ainsi que votre pièce d'identité ou passeport dans n'importe quelle pharmacie espagnole (y compris les pharmacies de garde 24h/24).",
+    faqs: [
+      {
+        q: "Puis-je acheter des antibiotiques sans ordonnance en Espagne ?",
+        a: "Non. En Espagne, aucun antibiotique oral (comme la fosfomycine/Monurol ou l'amoxicilline), collyre/gouttes antibiotiques ou inhalateur n'est vendu sans ordonnance médicale.",
+      },
+      {
+        q: "Comment fonctionne la téléconsultation à 90€ sur WhatsApp ?",
+        a: "Vous nous écrivez sur WhatsApp en indiquant votre ville en Espagne et vos symptômes ou le médicament concerné. Après confirmation du tarif transparent (90€), notre médecin espagnol vous contacte directement pour l'évaluation clinique et vous envoie l'ordonnance QR sur votre téléphone.",
+      },
+      {
+        q: "Le code QR fonctionne-t-il dans toutes les régions d'Espagne ?",
+        a: "Oui. L'ordonnance électronique officielle espagnole avec code QR est valable dans les plus de 22 000 pharmacies d'Espagne continentale, des Baléares et des Canaries.",
+      },
+      {
+        q: "Quels médicaments ne sont jamais prescrits en téléconsultation ?",
+        a: "Conformément à la réglementation espagnole, les stupéfiants, opioïdes forts, benzodiazépines (anxiolytiques), somnifères et stimulants pour le TDAH ne sont jamais prescrits à distance.",
+      },
+      {
+        q: "Cette téléconsultation inclut-elle un rapport médical détaillé ?",
+        a: "Non. Cette téléconsultation express vise uniquement l'évaluation médicale rapide et l'émission immédiate de votre ordonnance électronique espagnole (Code QR).",
+      },
+    ],
+  },
+  {
+    slug: "recept-spanien-online-qr",
+    locale: "sv",
+    isHub: true,
+    locationName: "Spanien",
+    regionLabel: "Costa del Sol, Kanarieöarna, Mallorca & Hela Spanien",
+    metaTitle: "Recept i Spanien Online (QR-kod) | Läkarbedömning via WhatsApp 24/7",
+    metaDescription:
+      "Behöver du antibiotika, astmainhalator eller glömd medicin på semestern i Spanien? Snabb online-läkarkonsultation (90€) via WhatsApp och officiellt spanskt QR-recept giltigt på alla 22 000+ apotek (Farmacias).",
+    keywords: [
+      "recept spanien online",
+      "få recept i spanien turist",
+      "antibiotika spanien apotek recept",
+      "läkare spanien online recept qr",
+      "glömt medicin resa spanien",
+      "urinvägsinfektion antibiotika spanien",
+      "recept gran canaria teneriffa marbella",
+    ],
+    badge: "🇪🇸 HELA SPANIEN · OFFICIELLT SPANSKT E-RECEPT (QR-KOD)",
+    h1: "Läkarbedömning Online & Officiellt Spanskt QR-Recept i Hela Spanien",
+    heroSubtitle:
+      "Behöver du antibiotika mot urinvägsinfektion eller öroninflammation, en ny astmainhalator eller recept på glömd daglig medicin under din vistelse i Spanien? Skriv till oss på WhatsApp dygnet runt så kontaktar en legitimerad läkare i Spanien dig direkt för medicinsk bedömning och skickar ett officiellt spanskt e-recept (QR-kod) som gäller på alla 22 000+ spanska apotek.",
+    localIntroTitle: "Därför Säljer Spanska Apotek (Farmacias) Inte Antibiotika Utan Spanskt Recept",
+    localIntroParagraphs: [
+      "Enligt spansk läkemedelslagstiftning är det strängt förbjudet för apotek (Farmacias) att lämna ut antibiotika (t.ex. vid urinvägsinfektion, simmaröra eller halsfluss), astmainhalatorer (Ventolin/Salbutamol) eller receptbelagda fasta mediciner utan ett giltigt recept utfärdat av en läkare. Även om du visar upp din svenska läkemedelsförpackning eller 1177/Läkemedelskollen i mobilen kan apoteket oftast inte expediera läkemedlet direkt utan en spansk QR-förskrivning.",
+      "Istället för att förlora en hel semesterdag i väntrummet på en klinik på Costa del Sol, Gran Canaria, Teneriffa eller Mallorca kopplar vår 24/7-koordinering ihop dig via telefon eller WhatsApp med en spansklegitimerad läkare på 15–30 minuter.",
+    ],
+    areasServed: [
+      "Marbella, Fuengirola & Nerja",
+      "Málaga & Costa del Sol",
+      "Gran Canaria & Teneriffa",
+      "Lanzarote",
+      "Mallorca & Palma",
+      "Alicante & Torrevieja",
+      "Benidorm",
+      "Barcelona",
+      "Madrid",
+      "Ibiza",
+    ],
+    airportNote:
+      "Försenat bagage eller glömd medicin vid ankomst till Málaga (AGP), Gran Canaria (LPA), Teneriffa (TFS), Alicante (ALC) eller Palma (PMI)? Skicka en bild på din medicinask eller svenska receptlista via WhatsApp.",
+    pharmacyGuideTitle: "Så Hämtar Du Ut Din Medicin med QR-Koden på Spanska Apotek (Farmacia)",
+    pharmacyGuideText:
+      "Alla spanska apotek (markerade med ett grönt kors, inklusive dygnet-runt-öppna jourapotek / Farmacias de Guardia) skannar QR-koden direkt från din mobilskärm. Ta bara med ditt pass eller nationella ID-kort.",
+    faqs: [
+      {
+        q: "Kan jag köpa antibiotika eller astmaspray receptfritt i Spanien?",
+        a: "Nej. Antibiotika (mot urinvägsinfektion, öroninflammation, halsfluss m.m.) och astmainhalatorer kräver alltid läkarbedömning och ett giltigt recept i Spanien.",
+      },
+      {
+        q: "Hur fungerar online-konsultationen (90€) via WhatsApp?",
+        a: "Du skriver till oss på WhatsApp med din ort i Spanien och dina symtom eller vilken medicin du saknar. Vi bekräftar det fasta priset (90€) på förhand, varpå vår läkare kontaktar dig direkt och skickar det officiella spanska QR-receptet till din mobil.",
+      },
+      {
+        q: "Gäller QR-receptet på Kanarieöarna, Mallorca och Costa del Sol?",
+        a: "Ja. Det officiella spanska elektroniska QR-receptet gäller på samtliga 22 000+ apotek i hela Spanien – på fastlandet, Kanarieöarna och Balearerna.",
+      },
+      {
+        q: "Vilka läkemedel förskrivs INTE via online-konsultation?",
+        a: "Narkotikaklassade läkemedel, starka opioider, bensodiazepiner (lugnande medel), sömntabletter och ADHD-centralstimulantia förskrivs aldrig på distans enligt spanska regler.",
+      },
+      {
+        q: "Ingår ett läkarintyg för försäkringen i denna 90€ express-recepttjänst?",
+        a: "Nej. Denna express-telekonsultation är helt inriktad på snabb medicinsk bedömning och utfärdande av ditt officiella spanska QR-recept för apoteket.",
+      },
+    ],
+  },
+  {
+    slug: "resept-spania-online-qr",
+    locale: "no",
+    isHub: true,
+    locationName: "Spania",
+    regionLabel: "Costa del Sol, Gran Canaria, Tenerife, Mallorca & Hele Spania",
+    metaTitle: "Resept i Spania Online (QR-kode) | Legekonsultasjon via WhatsApp 24/7",
+    metaDescription:
+      "Trenger du antibiotika, astmainhalator eller glemt medisin på ferie i Spania? Rask online legekonsultasjon (90€) via WhatsApp og offisiell spansk e-resept med QR-kode gyldig på alle 22 000+ apotek.",
+    keywords: [
+      "resept i spania online",
+      "få resept i spania turist",
+      "antibiotika spania apotek resept",
+      "lege spania online resept qr",
+      "glemt medisin ferie spania",
+      "urinveisinfeksjon antibiotika spania",
+      "resept gran canaria tenerife marbella",
+    ],
+    badge: "🇪🇸 HELE SPANIA · OFFISIELL SPANSK E-RESEPT (QR-KODE)",
+    h1: "Online Legekonsultasjon & Offisiell Spansk QR-Resept i Hele Spania",
+    heroSubtitle:
+      "Trenger du antibiotika mot urinveisinfeksjon eller ørebetennelse, en ny astmainhalator eller fornyelse av glemt fast medisin i Spania? Send oss en melding på WhatsApp 24/7, så kontakter en autorisert lege i Spania deg direkte for medisinsk vurdering og sender en offisiell spansk e-resept (QR-kode) som godtas på alle 22 000+ apotek i Spania.",
+    localIntroTitle: "Hvorfor Spanske Apotek (Farmacias) Ikke Selger Antibiotika Uten Spansk Resept",
+    localIntroParagraphs: [
+      "I Spania er det strengt forbudt for apotek (Farmacias) å utlevere antibiotika (mot urinveisinfeksjon, svømmeøre eller halsbetennelse), astmainhalatorer (Ventoline/Salbutamol) eller reseptbelagte faste medisiner uten gyldig resept. Norske resepter fra Helsenorge fungerer som hovedregel ikke direkte i spanske apoteksystemer uten en lokal spansk QR-resept.",
+      "I stedet for å bruke timer i kø på et legesenter på Gran Canaria, Tenerife, Mallorca, Alicante eller Costa del Sol, kobler vår 24/7-tjeneste deg direkte med en spanskautorisert lege via telefon eller WhatsApp.",
+    ],
+    areasServed: [
+      "Gran Canaria & Tenerife",
+      "Marbella, Fuengirola & Nerja",
+      "Málaga & Costa del Sol",
+      "Alicante, Torrevieja & Benidorm",
+      "Mallorca & Ibiza",
+      "Lanzarote",
+      "Barcelona",
+      "Madrid",
+    ],
+    airportNote:
+      "Forsinket bagasje eller glemte medisiner ved landing i Málaga (AGP), Gran Canaria (LPA), Tenerife (TFS), Alicante (ALC) eller Palma (PMI)? Send et bilde av medisineesken eller Helsenorge-oversikten på WhatsApp.",
+    pharmacyGuideTitle: "Slik Henter Du Medisinen med QR-Koden på Spanske Apotek (Farmacia)",
+    pharmacyGuideText:
+      "Alle spanske apotek (kjennetegnet ved det grønne korset, inkludert døgnåpne vaktapotek / Farmacias de Guardia) skanner QR-koden direkte fra mobilskjermen din. Husk å ta med pass eller nasjonalt ID-kort.",
+    faqs: [
+      {
+        q: "Kan jeg kjøpe antibiotika uten resept på apotek i Spania?",
+        a: "Nei. Spansk lov krever alltid legevurdering og en gyldig resept før apoteket kan utlevere antibiotika, antibiotiske øredråper eller astmainhalatorer.",
+      },
+      {
+        q: "Hvordan fungerer online-konsultasjonen (90€) via WhatsApp?",
+        a: "Du sender oss en melding på WhatsApp med hvor du befinner deg i Spania og dine symptomer eller medisinbehov. Vi bekrefter fastprisen (90€) på forhånd, og legen kontakter deg direkte og sender den offisielle spanske QR-resepten til mobilen din.",
+      },
+      {
+        q: "Gjelder QR-resepten også på Gran Canaria, Tenerife og Mallorca?",
+        a: "Ja. Den offisielle spanske QR-resepten er gyldig i alle de over 22 000 apotekene på det spanske fastlandet, Kanariøyene og Balearene.",
+      },
+      {
+        q: "Hvilke medisiner skrives IKKE ut via online konsultasjon?",
+        a: "Sterke smertestillende (opioider), A- og B-preparater, benzodiazepiner, sovemedisiner og ADHD-stimulantia skrives aldri ut via fjernkonsultasjon i Spania.",
+      },
+      {
+        q: "Inkluderer denne 90€ ekspresstjenesten en legeerklæring for forsikring?",
+        a: "Nei. Denne ekspress-telekonsultasjonen er kun rettet mot rask medisinsk vurdering og utstedelse av din offisielle spanske QR-resept til apoteket.",
+      },
+    ],
+  },
+  {
+    slug: "resepti-espanja-online-qr",
+    locale: "fi",
+    isHub: true,
+    locationName: "Espanja",
+    regionLabel: "Aurinkorannikko, Kanariansaaret, Mallorca & Koko Espanja",
+    metaTitle: "Lääkeresepti Espanjassa Online (QR-koodi) | Lääkäri WhatsAppissa 24/7",
+    metaDescription:
+      "Tarvitsetko antibioottikuurin, astmapiipun tai unohtuneen lääkkeen lomalla Espanjassa? Nopea etälääkärikonsultaatio (90€) WhatsAppilla ja virallinen espanjalainen QR-resepti kaikkiin Espanjan 22 000+ apteekkiin.",
+    keywords: [
+      "resepti espanjassa online",
+      "reseptilääkkeet espanja turisti",
+      "antibiootti espanja apteekki resepti",
+      "lääkäri espanja online resepti qr",
+      "lääkkeet unohtui matkalle espanja",
+      "virtsatietulehdus antibiootti espanja",
+      "resepti fuengirola gran canaria teneriffa",
+    ],
+    badge: "🇪🇸 KOKO ESPANJA · VIRALLINEN ESPANJALAINEN SÄHKÖINEN RESEPTI (QR-KOODI)",
+    h1: "Lääkärin Etäkonsultaatio & Virallinen Espanjalainen QR-Resepti Kaikkialla Espanjassa",
+    heroSubtitle:
+      "Tarvitsetko antibiootin virtsatietulehdukseen tai korvatulehdukseen, uuden astmainhalaattorin tai reseptin kotiin unohtuneelle säännölliselle lääkkeelle Espanjassa? Laita viesti 24/7 WhatsApp-palveluumme: Espanjassa laillistettu lääkäri ottaa sinuun yhteyttä, arvioi tilanteesi ja lähettää virallisen espanjalaisen sähköisen reseptin (QR-koodi), joka käy kaikissa Espanjan yli 22 000 apteekissa.",
+    localIntroTitle: "Miksi Espanjan Apteekit (Farmacias) Eivät Myy Antibiootteja Ilman Espanjalaista Reseptiä",
+    localIntroParagraphs: [
+      "Espanjan tiukan lääkelainsäädännön mukaan apteekit (Farmacias) eivät saa myydä antibiootteja (esim. virtsatietulehdukseen, uimarin korvatulehdukseen tai nielutulehdukseen), astmasuihkeita (Ventoline/Salbutamol) tai säännöllisiä reseptilääkkeitä ilman laillistetun lääkärin kirjoittamaa reseptiä. Suomalainen OmaKanta-näkymä tai vanha lääkepakkaus ei yksinään oikeuta ostamaan reseptilääkettä espanjalaisesta apteekista.",
+      "Sen sijaan, että jonottaisit tuntikausia terveyskeskuksessa tai klinikalla Aurinkorannikolla (Fuengirola, Marbella, Benalmádena), Kanariansaarilla tai Mallorcalla, saat meiltä lääkärin puhelin- tai WhatsApp-arvioinnin ja virallisen QR-reseptin suoraan puhelimeesi.",
+    ],
+    areasServed: [
+      "Fuengirola, Marbella & Benalmádena",
+      "Málaga & Aurinkorannikko",
+      "Gran Canaria & Teneriffa",
+      "Lanzarote",
+      "Mallorca",
+      "Torrevieja & Alicante",
+      "Barcelona",
+      "Madrid",
+    ],
+    airportNote:
+      "Matkalaukku myöhässä tai lääkkeet jäivät kotiin lennolla Málagaan (AGP), Gran Canarialle (LPA), Teneriffalle (TFS) tai Mallorcalle (PMI)? Lähetä kuva lääkepakkauksestasi tai OmaKanta-reseptistäsi WhatsAppissa.",
+    pharmacyGuideTitle: "Näin Noudat Lääkkeesi QR-Koodilla Espanjalaisesta Apteekista (Farmacia)",
+    pharmacyGuideText:
+      "Jokainen Espanjan apteekki (vihreä risti -kyltti, mukaan lukien 24h päivystävät apteekit / Farmacias de Guardia) lukee QR-koodin suoraan puhelimesi näytöltä. Ota mukaan vain passi tai virallinen henkilökortti.",
+    faqs: [
+      {
+        q: "Saako Espanjan apteekista antibiootteja ilman reseptiä?",
+        a: "Ei. Kaikki suun kautta otettavat antibiootit, antibioottiset korva-/silmätipat ja astmainhalaattorit vaativat Espanjassa aina lääkärin arvion ja virallisen reseptin.",
+      },
+      {
+        q: "Miten 90€ etälääkärikonsultaatio WhatsAppissa toimii?",
+        a: "Lähetät meille WhatsApp-viestillä sijaintisi Espanjassa sekä oireesi tai tarvitsemasi lääkkeen tiedot. Vahvistamme kiinteän hinnan (90€) etukäteen, minkä jälkeen lääkärimme ottaa sinuun suoraan yhteyttä ja lähettää virallisen QR-reseptin puhelimeesi.",
+      },
+      {
+        q: "Toimiiko QR-resepti sekä Aurinkorannikolla että Kanariansaarilla ja Mallorcalla?",
+        a: "Kyllä. Virallinen espanjalainen QR-resepti käy kaikissa yli 22 000 apteekissa Manner-Espanjassa, Kanariansaarilla ja Baleaareilla.",
+      },
+      {
+        q: "Mitä lääkkeitä etäkonsultaatiossa EI määrätä?",
+        a: "Espanjan lakien mukaisesti huumaavia kipulääkkeitä (vahvat opioidit), rauhoittavia lääkkeitä (bentsodiatsepiinit), unilääkkeitä ja ADHD-stimulantteja ei koskaan määrätä etävastaanotolla.",
+      },
+      {
+        q: "Sisältääkö tämä 90€ pikareseptipalvelu erillisen lääkärintodistuksen?",
+        a: "Ei. Tämä pikakonsultaatio on tarkoitettu nimenomaan nopeaan lääketieteelliseen arvioon ja virallisen espanjalaisen QR-reseptin toimittamiseen apteekkia varten.",
+      },
+    ],
+  },
+  {
+    slug: "recept-spanien-online-qr",
+    locale: "da",
+    isHub: true,
+    locationName: "Spanien",
+    regionLabel: "Costa del Sol, Mallorca, De Kanariske Øer & Hele Spanien",
+    metaTitle: "Recept i Spanien Online (QR-kode) | Lægekonsultation via WhatsApp 24/7",
+    metaDescription:
+      "Brug for antibiotika, astmainhalator eller glemt medicin på ferie i Spanien? Hurtig online lægekonsultation (90€) via WhatsApp og officiel spansk QR-recept gyldig på alle 22.000+ spanske apoteker.",
+    keywords: [
+      "recept i spanien online",
+      "få recept i spanien turist",
+      "antibiotika spanien apotek recept",
+      "læge spanien online recept qr",
+      "glemt medicin ferie spanien",
+      "blærebetændelse antibiotika spanien",
+      "recept mallorca gran canaria marbella",
+    ],
+    badge: "🇪🇸 HELE SPANIEN · OFFICIEL SPANSK E-RECEPT (QR-KODE)",
+    h1: "Online Lægekonsultation & Officiel Spansk QR-Recept i Hele Spanien",
+    heroSubtitle:
+      "Har du brug for antibiotika mod blærebetændelse eller ørebetændelse, en ny astmainhalator eller fornyelse af glemt fast medicin på ferien i Spanien? Skriv til os på WhatsApp 24/7: En autoriseret læge i Spanien kontakter dig direkte for en medicinsk vurdering og sender en officiel spansk e-recept (QR-kode), der accepteres på alle 22.000+ apoteker i Spanien.",
+    localIntroTitle: "Hvorfor Spanske Apoteker (Farmacias) Ikke Må Sælge Antibiotika Uden Spansk Recept",
+    localIntroParagraphs: [
+      "Ifølge spansk lovgivning må apoteker (Farmacias) ikke udlevere antibiotika (mod blærebetændelse, svømmeøre eller halsbetændelse), astmaspray (Ventoline/Salbutamol) eller fast receptpligtig medicin uden en gyldig recept fra en læge.",
+      "I stedet for at spilde en halv feriedag i et venteværelse på Mallorca, Gran Canaria, Tenerife eller Costa del Sol, forbinder vores 24/7-koordinering dig direkte via telefon eller WhatsApp med en spanskautoriseret læge.",
+    ],
+    areasServed: [
+      "Mallorca & Ibiza",
+      "Marbella, Fuengirola & Mijas",
+      "Málaga & Costa del Sol",
+      "Gran Canaria & Tenerife",
+      "Lanzarote",
+      "Alicante & Benidorm",
+      "Barcelona",
+      "Madrid",
+    ],
+    airportNote:
+      "Forsinket bagage eller glemt medicin ved ankomst til Palma de Mallorca (PMI), Málaga (AGP), Gran Canaria (LPA), Tenerife (TFS) eller Barcelona (BCN)? Send et billede af din medicinæske eller dit Medicinkort på WhatsApp.",
+    pharmacyGuideTitle: "Sådan Henter Du Din Medicin med QR-Koden på Spanske Apoteker (Farmacia)",
+    pharmacyGuideText:
+      "Alle spanske apoteker (markeret med det grønne kors, herunder døgnåbne vagtapoteker / Farmacias de Guardia) scanner QR-koden direkte fra din mobilskærm sammen med dit pas.",
+    faqs: [
+      {
+        q: "Kan jeg købe antibiotika uden recept på et apotek i Spanien?",
+        a: "Nej. Antibiotika og astmainhalatorer er strengt receptpligtige i Spanien og kræver altid en lægevurdering og en gyldig recept.",
+      },
+      {
+        q: "Hvordan fungerer 90€ online-konsultationen via WhatsApp?",
+        a: "Du skriver til os på WhatsApp med din placering i Spanien og dine symptomer eller medicinbehov. Vi bekræfter fastprisen (90€) på forhånd, hvorefter vores læge kontakter dig direkte og sender den officielle spanske QR-recept til din telefon.",
+      },
+      {
+        q: "Virker QR-recepten på Mallorca, Kanarieøerne og Costa del Sol?",
+        a: "Ja. Den officielle spanske QR-recept gælder på alle over 22.000 apoteker i hele Spanien, inklusive Balearerne og De Kanariske Øer.",
+      },
+      {
+        q: "Hvilken medicin udskrives IKKE via online konsultation?",
+        a: "Afhængighedsskabende medicin, stærke opioider, benzodiazepiner, sovepiller og ADHD-stimulanser udskrives aldrig via fjernkonsultation i Spanien.",
+      },
+      {
+        q: "Er en lægeerklæring til rejseforsikringen inkluderet i denne 90€ receptservice?",
+        a: "Nej. Denne ekspres-telekonsultation er udelukkende fokuseret på hurtig lægelig vurdering og udstedelse af din officielle spanske QR-recept.",
+      },
+    ],
+  },
+  {
+    slug: "recept-spanje-online-qr",
+    locale: "nl",
+    isHub: true,
+    locationName: "Spanje",
+    regionLabel: "Costa del Sol, Canarische Eilanden, Mallorca, Ibiza & Heel Spanje",
+    metaTitle: "Recept in Spanje Online (QR-code) | Dokter via WhatsApp 24/7",
+    metaDescription:
+      "Antibiotica, astma-inhalator of vergeten medicijnen nodig op vakantie in Spanje? Snel online doktersconsult (90€) via WhatsApp en officieel Spaans QR-recept geldig bij alle 22.000+ Spaanse apotheken.",
+    keywords: [
+      "recept spanje online",
+      "antibiotica spanje apotheek recept",
+      "dokter spanje online recept qr",
+      "medicijnen vergeten vakantie spanje",
+      "blaasontsteking antibiotica spanje",
+      "recept mallorca gran canaria marbella",
+    ],
+    badge: "🇪🇸 HEEL SPANJE · OFFICIEEL SPAANS E-RECEPT (QR-CODE)",
+    h1: "Online Doktersconsult & Officieel Spaans QR-Recept in Heel Spanje",
+    heroSubtitle:
+      "Heeft u tijdens uw verblijf in Spanje antibiotica nodig voor een blaas- of oorontsteking, een vervangende astma-inhalator of uw vergeten dagelijkse medicatie? Stuur een bericht naar onze 24/7 WhatsApp-desk: een in Spanje geregistreerde arts neemt direct contact met u op voor een medische beoordeling en stuurt uw officiële Spaanse e-recept (QR-code) voor alle 22.000+ apotheken in Spanje.",
+    localIntroTitle: "Waarom Spaanse Apotheken (Farmacias) Geen Antibiotica Zonder Spaans ReceptMogen Verkopen",
+    localIntroParagraphs: [
+      "Volgens de strenge Spaanse geneesmiddelenwetgeving mogen apotheken (Farmacias) geen antibiotica (zoals Monurol/Fosfomycine bij blaasontsteking of oordruppels bij zwemmersoor), astma-inhalatoren (Ventolin/Salbutamol) of chronische medicatie meegeven zonder een geldig Spaans doktersrecept.",
+      "In plaats van uren te wachten in een drukke kliniek aan de Costa del Sol, op Mallorca, Ibiza, Gran Canaria, Tenerife of in Benidorm, verbindt onze 24/7 medische dienst u per telefoon of WhatsApp direct met een bevoegde arts in Spanje.",
+    ],
+    areasServed: [
+      "Torremolinos, Marbella & Fuengirola",
+      "Málaga & Costa del Sol",
+      "Benidorm & Alicante",
+      "Mallorca & Ibiza",
+      "Gran Canaria & Tenerife",
+      "Lanzarote",
+      "Barcelona & Costa Brava",
+      "Madrid & Valencia",
+    ],
+    airportNote:
+      "Koffer vertraagd of medicijnen vergeten bij aankomst op Málaga (AGP), Alicante (ALC), Palma de Mallorca (PMI), Gran Canaria (LPA), Tenerife (TFS) of Barcelona (BCN)? Stuur via WhatsApp een foto van uw medicijndoosje.",
+    pharmacyGuideTitle: "Zo Haalt U Uw Medicatie Op met de QR-Code bij Elke Spaanse Apotheek (Farmacia)",
+    pharmacyGuideText:
+      "Elke Spaanse apotheek (herkenbaar aan het groene kruis, inclusief 24-uurs nachtapotheken / Farmacias de Guardia) scant de officiële QR-code direct vanaf uw telefoonscherm. Neem enkel uw paspoort of ID-kaart mee.",
+    faqs: [
+      {
+        q: "Kan ik in Spanje antibiotica zonder recept kopen bij de apotheek?",
+        a: "Nee. In Spanje zijn alle orale antibiotica, antibiotische oor-/oogdruppels en astma-inhalatoren uitsluitend op doktersrecept verkrijgbaar.",
+      },
+      {
+        q: "Hoe werkt het online doktersconsult (90€) via WhatsApp?",
+        a: "U stuurt ons via WhatsApp uw locatie in Spanje en uw klachten of een foto van uw medicijn. Wij bevestigen vooraf het vaste tarief (90€), waarna onze Spaanse arts direct contact met u opneemt en bij medische indicatie het officiële QR-recept naar uw telefoon stuurt.",
+      },
+      {
+        q: "Is het QR-recept geldig op de Canarische Eilanden, Mallorca, Ibiza en het vasteland?",
+        a: "Ja. Het officiële Spaanse elektronische QR-recept wordt geaccepteerd bij alle 22.000+ apotheken in heel Spanje, inclusief de Balearen en de Canarische Eilanden.",
+      },
+      {
+        q: "Welke medicijnen worden NIET online voorgeschreven?",
+        a: "Opioïden, zware pijnstillers, benzodiazepinen (kalmeringsmiddelen), slaapmiddelen en ADHD-medicatie worden volgens de Spaanse wetgeving nooit op afstand voorgeschreven.",
+      },
+      {
+        q: "Is bij dit 90€ express-receptconsult een medisch rapport inbegrepen?",
+        a: "Nee. Deze express-teleconsultatie is uitsluitend gericht op een snelle medische beoordeling en het direct verstrekken van uw officiële Spaanse QR-recept voor de apotheek.",
+      },
+    ],
+  },
+  {
+    slug: "wasfa-tibbiya-isbania-qr",
+    locale: "ar",
+    isHub: true,
+    locationName: "إسبانيا",
+    regionLabel: "ماربيا، كوستا ديل سول، مدريد، برشلونة، مايوركا وجميع أنحاء إسبانيا",
+    metaTitle: "وصفة طبية إلكترونية في إسبانيا (رمز QR) | استشارة طبيب عبر واتساب 24/7",
+    metaDescription:
+      "هل تحتاج إلى مضاد حيوي أو بخاخ ربو أو نسيت أدويتك أثناء إقامتك في إسبانيا؟ استشارة طبية سريعة عن بُعد (90€) عبر واتساب ووصفة طبية إسبانية رسمية برمز QR مقبولة في أكثر من 22,000 صيدلية.",
+    keywords: [
+      "وصفة طبية في اسبانيا",
+      "شراء مضاد حيوي في اسبانيا",
+      "طبيب اونلاين اسبانيا وصفة QR",
+      "صيدلية في ماربيا وصفة طبية",
+      "نسيت دوائي في السفر اسبانيا",
+    ],
+    badge: "🇪🇸 جميع أنحاء إسبانيا · وصفة طبية إلكترونية رسمية (رمز QR)",
+    h1: "استشارة طبية عن بُعد ووصفة طبية إسبانية رسمية (رمز QR) في جميع أنحاء إسبانيا",
+    heroSubtitle:
+      "هل تحتاج إلى مضاد حيوي لالتهاب المسالك البولية أو التهاب الأذن، أو بخاخ للربو، أو تجديد دوائك اليومي الذي نسيته أثناء سفرك في ماربيا أو مدريد أو برشلونة أو أي مدينة في إسبانيا؟ تواصل معنا عبر واتساب على مدار الساعة (24/7) ليتواصل معك طبيب مرخص في إسبانيا ويُصدر لك وصفة طبية إلكترونية رسمية برمز QR صالحة في جميع صيدليات إسبانيا.",
+    localIntroTitle: "لماذا ترفض الصيدليات في إسبانيا صرف المضادات الحيوية والأدوية بدون وصفة إسبانية؟",
+    localIntroParagraphs: [
+      "بموجب القوانين الصحية الصارمة في إسبانيا، يُمنع منعاً باتاً على الصيدليات (Farmacias) صرف المضادات الحيوية، بخاخات الربو، قطرات الأذن أو العين بالمضاد الحيوي، أو أدوية الأمراض المزمنة بدون وصفة طبية رسمية صادرة عن طبيب مسجل في إسبانيا.",
+      "كما أن الوصفات الطبية الصادرة من خارج الاتحاد الأوروبي (مثل دول الخليج العربي، بريطانيا، أو الولايات المتحدة) غير مقبولة قانونياً في الصيدليات الإسبانية. بدلاً من الانتظار لساعات طويلة في المستشفيات، نوفر لك استشارة هاتفية أو عبر واتساب مع طبيب مرخص في إسبانيا مع دعم ترجمة فورية باللغة العربية عند الحاجة.",
+    ],
+    areasServed: [
+      "ماربيا وبورتو بانوس (Marbella & Puerto Banús)",
+      "مالقة وكوستا ديل سول (Málaga & Costa del Sol)",
+      "مدريد (Madrid)",
+      "برشلونة (Barcelona)",
+      "مايوركا وإيبيزا (Mallorca & Ibiza)",
+      "تينيريفي وغران كناريا (Canary Islands)",
+      "ماربيا وإيستيبونا (Estepona)",
+      "فالنسيا وإشبيلية (Valencia & Seville)",
+    ],
+    airportNote:
+      "هل تأخرت حقائبك أو نسيت أدويتك المعتادة عند الوصول إلى مطار مالقة (AGP) أو مدريد (MAD) أو برشلونة (BCN)؟ أرسل صورة علبة الدواء أو تقريرك الطبي عبر واتساب لمراجعتها طبياً.",
+    pharmacyGuideTitle: "كيف تستلم دواءك برمز QR من أي صيدلية في إسبانيا (Farmacia)؟",
+    pharmacyGuideText:
+      "تتوفر الصيدليات في كل أحياء إسبانيا (وتتميز بعلامة الصليب الأخضر، بما في ذلك صيدليات المناوبة المفتوحة 24 ساعة). كل ما عليك هو إبراز رمز QR الرسمي من شاشة هاتفك مع جواز السفر ليقوم الصيدلي بصرف الدواء فوراً.",
+    faqs: [
+      {
+        q: "هل يمكنني شراء مضاد حيوي بدون وصفة طبية من صيدلية في إسبانيا؟",
+        a: "لا. القانون الإسباني يشترط تقييماً طبياً ووصفة طبية إسبانية رسمية قبل صرف أي مضاد حيوي أو بخاخ ربو في الصيدلية.",
+      },
+      {
+        q: "كيف تتم الاستشارة الطبية السريعة (90€) عبر واتساب؟",
+        a: "تراسلنا عبر واتساب بموقعك في إسبانيا وأعراضك أو صورة الدواء المطلوب. نؤكد لك الرسوم المحددة مسبقاً (90€)، ثم يتواصل معك الطبيب مباشرة لإجراء التقييم الطبي وإرسال الوصفة الإلكترونية الرسمية برمز QR إلى هاتفك.",
+      },
+      {
+        q: "هل تعمل وصفة QR في صيدليات ماربيا ومدريد وبرشلونة وجميع المدن؟",
+        a: "نعم. الوصفة الطبية الإلكترونية الإسبانية الرسمية برمز QR معترف بها في أكثر من 22,000 صيدلية في كافة أنحاء إسبانيا والجزر التابعة لها.",
+      },
+      {
+        q: "ما هي الأدوية التي لا يمكن وصفها عبر الاستشارة عن بُعد؟",
+        a: "وفقاً للأنظمة الطبية الإسبانية، لا يُسمح بوصف المسكنات الأفيونية القوية، المهدئات (البنزوديازيبينات)، الحبوب المنومة أو المنبهات الخاضعة للرقابة عن بُعد.",
+      },
+      {
+        q: "هل تشمل خدمة الوصفة السريعة عن بُعد (90€) تقريراً طبياً مفصلاً؟",
+        a: "لا. هذه الاستشارة السريعة مخصصة حصرياً للتقييم الطبي السريع وإصدار الوصفة الطبية الإلكترونية الرسمية برمز QR لصرف الدواء من الصيدلية.",
+      },
+    ],
+  },
+  {
+    slug: "recept-ispaniya-online-qr",
+    locale: "ru",
+    isHub: true,
+    locationName: "Испания",
+    regionLabel: "Марбелья, Коста-дель-Соль, Барселона, Мадрид, Тенерифе и Вся Испания",
+    metaTitle: "Рецепт на Лекарство в Испании Онлайн (QR-код) | Врач в WhatsApp 24/7",
+    metaDescription:
+      "Нужен антибиотик, ингалятор или забыли лекарства в отпуске в Испании? Быстрая онлайн-консультация врача (90€) через WhatsApp и официальный испанский электронный рецепт с QR-кодом для всех 22 000+ аптек.",
+    keywords: [
+      "рецепт в испании онлайн",
+      "купить антибиотики в испании рецепт",
+      "врач онлайн испания рецепт qr",
+      "электронный рецепт испания турист",
+      "забыл лекарства в испании",
+    ],
+    badge: "🇪🇸 ВСЯ ИСПАНИЯ · ОФИЦИАЛЬНЫЙ ЭЛЕКТРОННЫЙ РЕЦЕПТ (QR-КОД)",
+    h1: "Онлайн-Консультация Врача и Официальный Испанский QR-Рецепт по Всей Испании",
+    heroSubtitle:
+      "Нужен антибиотик при цистите или отите, ингалятор от астмы или рецепт на забытые постоянные препараты в любой точке Испании? Напишите нам в WhatsApp 24/7: лицензированный в Испании врач свяжется с вами для медицинской оценки и отправит официальный испанский электронный рецепт (QR-код), который принимают во всех 22 000+ аптеках страны.",
+    localIntroTitle: "Почему Аптеки в Испании (Farmacias) Не Продают Антибиотики Без Испанского Рецепта",
+    localIntroParagraphs: [
+      "По строгим законам Испании аптекам (Farmacias) запрещено отпускать антибиотики (например, Монурал/Фосфомицин, Амоксициллин, капли при отите), ингаляторы (Вентолин/Сальбутамол) и рецептурные препараты для ежедневного приема без официального рецепта от испанского врача.",
+      "Вместо многочасового ожидания в клинике на Коста-дель-Соль, в Барселоне, Мадриде, на Майорке или Тенерифе, наша круглосуточная координация свяжет вас с лицензированным врачом в Испании по телефону или WhatsApp за 15–30 минут.",
+    ],
+    areasServed: [
+      "Марбелья и Коста-дель-Соль",
+      "Малага",
+      "Барселона и Коста-Брава",
+      "Мадрид",
+      "Тенерифе и Гран-Канария",
+      "Майорка и Ибица",
+      "Аликанте, Торревьеха и Бенидорм",
+      "Валенсия",
+    ],
+    airportNote:
+      "Задержали багаж или забыли лекарства по прилете в Малагу (AGP), Барселону (BCN), Мадрид (MAD), Аликанте (ALC) или на Тенерифе (TFS)? Отправьте фото упаковки вашего препарата в WhatsApp.",
+    pharmacyGuideTitle: "Как Получить Лекарство по QR-Коду в Любой Аптеке Испании (Farmacia)",
+    pharmacyGuideText:
+      "Покажите официальный PDF с QR-кодом прямо с экрана смартфона вместе с загранпаспортом в любой аптеке Испании (включая круглосуточные дежурные аптеки / Farmacias de Guardia).",
+    faqs: [
+      {
+        q: "Можно ли купить антибиотики без рецепта в аптеке в Испании?",
+        a: "Нет. В Испании все пероральные антибиотики, рецептурные ушные/глазные капли и ингаляторы отпускаются строго по рецепту испанского врача.",
+      },
+      {
+        q: "Как проходит онлайн-консультация (90€) через WhatsApp?",
+        a: "Вы пишете нам в WhatsApp, указывая ваш город в Испании и симптомы или фото препарата. Мы заранее подтверждаем фиксированную стоимость (90€), после чего врач связывается с вами и высылает официальный QR-рецепт на телефон.",
+      },
+      {
+        q: "Действует ли QR-рецепт на Тенерифе, Майорке, в Барселоне и Марбелье?",
+        a: "Да. Официальный испанский электронный рецепт с QR-кодом действует во всех 22 000+ аптеках материковой Испании, Канарских и Балеарских островов.",
+      },
+      {
+        q: "Какие препараты НЕ выписываются онлайн?",
+        a: "Психотропные препараты, сильные опиоиды, бензодиазепины (транквилизаторы), снотворные и стимуляторы при СДВГ дистанционно не выписываются согласно законодательству Испании.",
+      },
+      {
+        q: "Входит ли медицинское заключение в экспресс-консультацию за 90€?",
+        a: "Нет. Данная экспресс-телеконсультация предназначена исключительно для быстрой врачебной оценки и оформления официального испанского QR-рецепта для аптеки.",
+      },
+    ],
+  },
 ];
 
 export function getPrescriptionPageBySlug(
-  slug: string
+  slug: string,
+  locale: Locale = "en"
 ): PrescriptionPageData | undefined {
-  return PRESCRIPTION_PAGES.find((p) => p.slug === slug);
+  return PRESCRIPTION_PAGES.find(
+    (p) => p.slug === slug && (p.locale || "en") === locale
+  );
 }
+
 

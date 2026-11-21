@@ -33,6 +33,7 @@ import PrescriptionLanding from "@/components/PrescriptionLanding";
 import {
   PRESCRIPTION_PAGES,
   getPrescriptionPageBySlug,
+  getPrescriptionHubHref,
   type PrescriptionPageData,
 } from "@/data/prescriptions";
 
@@ -65,9 +66,13 @@ export function generateStaticParams() {
     }
   }
 
-  // English Online Prescription pages (All Spain Hub + Destinations)
+  // Online Prescription pages (All Spain Hubs across 11 locales + English Destinations)
   for (const p of PRESCRIPTION_PAGES) {
-    paths.push({ slug: [p.slug] });
+    if (!p.locale || p.locale === "en") {
+      paths.push({ slug: [p.slug] });
+    } else {
+      paths.push({ slug: [p.locale, p.slug] });
+    }
   }
 
   // Blog index per locale
@@ -98,7 +103,7 @@ export function generateStaticParams() {
 type PageType =
   | { type: "home"; locale: Locale }
   | { type: "city"; locale: Locale; city: (typeof CITIES)[0] }
-  | { type: "prescription"; locale: "en"; pageData: PrescriptionPageData }
+  | { type: "prescription"; locale: Locale; pageData: PrescriptionPageData }
   | { type: "blog-index"; locale: Locale }
   | { type: "blog-post"; locale: Locale; post: (typeof BLOG_POSTS)[0] }
   | { type: "not-found" };
@@ -106,9 +111,9 @@ type PageType =
 function resolvePage(segments: string[]): PageType {
   if (segments.length === 0) return { type: "home", locale: "en" };
 
-  // English-only Online Prescription landing pages
+  // English Online Prescription landing pages
   if (segments.length === 1) {
-    const prescriptionPage = getPrescriptionPageBySlug(segments[0]);
+    const prescriptionPage = getPrescriptionPageBySlug(segments[0], "en");
     if (prescriptionPage) {
       return { type: "prescription", locale: "en", pageData: prescriptionPage };
     }
@@ -118,6 +123,12 @@ function resolvePage(segments: string[]): PageType {
   const slug = getSlugFromPath(segments);
 
   if (!slug) return { type: "home", locale };
+
+  // Localized Online Prescription Master Hub pages (/de/rezept-spanien-online-qr, etc.)
+  const localizedPrescription = getPrescriptionPageBySlug(slug, locale);
+  if (localizedPrescription) {
+    return { type: "prescription", locale, pageData: localizedPrescription };
+  }
 
   // Blog index
   if (slug === "blog") return { type: "blog-index", locale };
@@ -655,15 +666,32 @@ export async function generateMetadata({
   }
 
   if (page.type === "prescription") {
-    const { pageData } = page;
-    const canonical = `${siteUrl}/${pageData.slug}`;
+    const { pageData, locale } = page;
+    const canonical =
+      locale === "en"
+        ? `${siteUrl}/${pageData.slug}`
+        : `${siteUrl}/${locale}/${pageData.slug}`;
+
+    const hubAltLangs: Record<string, string> = {};
+    if (pageData.isHub) {
+      for (const loc of LOCALES) {
+        hubAltLangs[loc] = `${siteUrl}${getPrescriptionHubHref(loc)}`;
+      }
+      hubAltLangs["x-default"] = `${siteUrl}/online-prescription-spain`;
+    }
+
     return {
       title: pageData.metaTitle,
       description: pageData.metaDescription,
       keywords: pageData.keywords,
-      alternates: {
-        canonical,
-      },
+      alternates: pageData.isHub
+        ? {
+            canonical,
+            languages: hubAltLangs,
+          }
+        : {
+            canonical,
+          },
       openGraph: {
         title: pageData.metaTitle,
         description: pageData.metaDescription,
@@ -1277,10 +1305,20 @@ export default async function Page({
     );
   }
 
-  // ── Online Prescription Landing Pages (English · All Spain) ──
+  // ── Online Prescription Landing Pages (All Spain Hubs across 11 locales + English Destinations) ──
   if (page.type === "prescription") {
     const { pageData } = page;
-    const canonical = `${SITE_URL}/${pageData.slug}`;
+    const canonical =
+      locale === "en"
+        ? `${SITE_URL}/${pageData.slug}`
+        : `${SITE_URL}/${locale}/${pageData.slug}`;
+    const homeUrl = locale === "en" ? SITE_URL : `${SITE_URL}/${locale}`;
+
+    const hubHeaderAlts: Record<string, string> | undefined = pageData.isHub
+      ? Object.fromEntries(
+          LOCALES.map((loc) => [loc, getPrescriptionHubHref(loc)])
+        )
+      : undefined;
 
     const medicalWebPageSchema = {
       "@context": "https://schema.org",
@@ -1289,14 +1327,26 @@ export default async function Page({
       url: canonical,
       name: pageData.h1,
       description: pageData.metaDescription,
-      inLanguage: "en",
+      inLanguage: locale,
       about: {
         "@type": "MedicalBusiness",
         name: "Urgent Care 24H · Online Doctor & Spanish Prescription Service",
         telephone: "+34637255224",
         url: SITE_URL,
         areaServed: pageData.locationName,
-        availableLanguage: ["English", "Spanish"],
+        availableLanguage: [
+          "English",
+          "Spanish",
+          "German",
+          "French",
+          "Swedish",
+          "Norwegian",
+          "Finnish",
+          "Danish",
+          "Dutch",
+          "Arabic",
+          "Russian",
+        ],
       },
     };
 
@@ -1314,13 +1364,13 @@ export default async function Page({
     };
 
     const breadcrumbItems = [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 1, name: "Home", item: homeUrl },
       ...(pageData.isHub
         ? [
           {
             "@type": "ListItem",
             position: 2,
-            name: "Online Prescription Spain",
+            name: pageData.h1,
             item: canonical,
           },
         ]
@@ -1347,7 +1397,7 @@ export default async function Page({
     };
 
     return (
-      <div dir="ltr" lang="en">
+      <div dir={isRtl ? "rtl" : "ltr"} lang={locale}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -1362,14 +1412,14 @@ export default async function Page({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
         />
-        <Header locale="en" />
+        <Header locale={locale} alternateUrls={hubHeaderAlts} />
         <main id="main-content">
           <PrescriptionLanding data={pageData} />
         </main>
         <Footer
           disclaimer={t.footer.disclaimer}
           rights={t.footer.rights}
-          locale="en"
+          locale={locale}
         />
       </div>
     );

@@ -384,17 +384,37 @@ export default function Footer({ disclaimer, rights, locale }: FooterProps) {
                 );
               })}
             </div>
-            {locale === "en" && (
-              <div className="mt-5 pt-4 border-t border-slate-800/80 w-full">
-                <Link
-                  href="/online-prescription-spain"
-                  className="inline-flex items-center gap-1.5 text-xs font-600 text-amber-300 hover:text-amber-200 transition-colors"
-                >
-                  <span>💊</span>
-                  <span>Online Prescriptions · All Spain →</span>
-                </Link>
-              </div>
-            )}
+            <div className="mt-5 pt-4 border-t border-slate-800/80 w-full">
+              <Link
+                href={
+                  locale === "es"
+                    ? "/es/receta-medica-online-espana-qr"
+                    : locale === "de"
+                      ? "/de/rezept-spanien-online-qr"
+                      : locale === "fr"
+                        ? "/fr/ordonnance-espagne-en-ligne-qr"
+                        : locale === "fi"
+                          ? "/fi/resepti-espanja-online-qr"
+                          : locale === "ar"
+                            ? "/ar/wasfa-tibbiya-isbania-qr"
+                            : locale === "no"
+                              ? "/no/resept-spania-online-qr"
+                              : locale === "da"
+                                ? "/da/recept-spanien-online-qr"
+                                : locale === "sv"
+                                  ? "/sv/recept-spanien-online-qr"
+                                  : locale === "ru"
+                                    ? "/ru/recept-ispaniya-online-qr"
+                                    : locale === "nl"
+                                      ? "/nl/recept-spanje-online-qr"
+                                      : "/online-prescription-spain"
+                }
+                className="inline-flex items-center gap-1.5 text-xs font-600 text-amber-300 hover:text-amber-200 transition-colors"
+              >
+                <span>💊</span>
+                <span>Online Prescriptions · All Spain (QR) →</span>
+              </Link>
+            </div>
           </div>
         </div>
 
