@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { PHONE_URL, PHONE_NUMBER, WHATSAPP_NUMBER } from "@/data/content";
+import { PHONE_URL, PHONE_NUMBER, WHATSAPP_NUMBER, type Locale } from "@/data/content";
+import { getPrescriptionHubHref } from "@/data/prescriptions";
 
 const VIDEOS = ["/video1.mp4", "/video4.mp4", "/video2.mp4", "/video3.mp4"];
 
@@ -253,6 +255,7 @@ export default function Hero({
           key={`current-${currentIndex}`}
           ref={currentRef}
           src={VIDEOS[currentIndex]}
+          poster="/hero.png"
           autoPlay
           muted
           playsInline
@@ -265,7 +268,7 @@ export default function Hero({
           src={VIDEOS[nextIndex]}
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           className="absolute inset-0 w-full h-full object-cover object-center"
           style={{ opacity: fading ? 1 : 0, transition: "opacity 0.6s ease" }}
           aria-hidden="true"
@@ -327,22 +330,38 @@ export default function Hero({
                   </div>
                 </div>
                 <div className="hidden sm:block w-px h-12 bg-white/20" />
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    window.dispatchEvent(new Event("openTriagePrescription"));
-                  }}
-                  className="flex items-center gap-3.5 text-start group cursor-pointer hover:opacity-95 transition-opacity"
-                >
-                  <div className="bg-amber-500 group-hover:bg-amber-400 transition-colors p-3 rounded-xl shadow-lg shadow-amber-500/30 flex justify-center items-center min-w-[5rem]">
+                <div className="flex items-center gap-3.5 text-start">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.dispatchEvent(new Event("openTriagePrescription"));
+                    }}
+                    className="bg-amber-500 hover:bg-amber-400 transition-colors p-3 rounded-xl shadow-lg shadow-amber-500/30 flex justify-center items-center min-w-[5rem] cursor-pointer"
+                    aria-label={t.title3}
+                  >
                     <span className="text-2xl font-800 text-white tracking-tight leading-none">{t.price3}</span>
-                  </div>
+                  </button>
                   <div className="flex flex-col text-start">
-                    <span className="text-white font-600 leading-tight text-base sm:text-lg group-hover:text-amber-300 transition-colors">{t.title3}</span>
-                    <span className="text-amber-300/90 text-xs sm:text-sm font-600 mt-0.5">{t.desc3}</span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        window.dispatchEvent(new Event("openTriagePrescription"));
+                      }}
+                      className="text-start text-white font-600 leading-tight text-base sm:text-lg hover:text-amber-300 transition-colors cursor-pointer"
+                    >
+                      {t.title3}
+                    </button>
+                    <Link
+                      href={getPrescriptionHubHref(((locale as Locale) || "en"))}
+                      className="text-amber-300/90 hover:text-amber-200 hover:underline text-xs sm:text-sm font-600 mt-0.5 inline-flex items-center gap-1"
+                    >
+                      <span>{t.desc3}</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
                   </div>
-                </button>
+                </div>
               </div>
 
               {/* CTA Buttons */}

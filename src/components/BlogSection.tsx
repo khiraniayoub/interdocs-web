@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BLOG_POSTS, CITIES, type Locale } from "@/data/content";
-import { PRESCRIPTION_PAGES } from "@/data/prescriptions";
+import { getPrescriptionHubHref, PRESCRIPTION_PAGES } from "@/data/prescriptions";
 
 interface BlogSectionProps {
   title: string;
@@ -292,7 +292,12 @@ export default function BlogSection({
             {rxCopy.badge}
           </div>
           <h2 className="text-xl sm:text-2xl font-800 text-white leading-snug mb-2.5">
-            {rxCopy.title}
+            <Link
+              href={getPrescriptionHubHref(locale)}
+              className="hover:text-amber-300 transition-colors underline decoration-amber-400/50 underline-offset-4"
+            >
+              {rxCopy.title}
+            </Link>
           </h2>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
             {rxCopy.desc}

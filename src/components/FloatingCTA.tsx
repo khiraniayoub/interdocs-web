@@ -252,7 +252,11 @@ const TRANSLATIONS: Record<string, any> = {
 export default function FloatingCTA({ locale: propLocale = "en" }: { locale?: string }) {
   const pathname = usePathname();
   const pathLocale = pathname ? pathname.split("/")[1] : null;
-  const activeLocale = (pathLocale && TRANSLATIONS[pathLocale]) ? pathLocale : propLocale;
+  const activeLocale = pathname
+    ? pathLocale && TRANSLATIONS[pathLocale]
+      ? pathLocale
+      : "en"
+    : propLocale;
   
   const [isOpen, setIsOpen] = useState(false);
   const [requestType, setRequestType] = useState<"visit" | "rx">("visit");

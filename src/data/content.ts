@@ -42,14 +42,14 @@ export const translations = {
       whatsapp: "WhatsApp",
     },
     hero: {
-      headline: "24/7 Urgent Care & Hotel Doctor Visits in Marbella & Costa del Sol",
+      headline: "24/7 Doctor Home & Hotel Visits in Marbella & Costa del Sol",
       subheadline:
         "English-speaking emergency doctor directly to your hotel room, villa or holiday apartment in 30–60 minutes. Complete medical examination, prescriptions, Fit to Fly certificates and official travel insurance reports.",
       whatsapp: "WhatsApp Now",
       call: "Call Now",
       trusts: [
         "English-Speaking Doctor 24/7",
-        "Hotel Room & Villa Visits in 30–60 Min",
+        "Hotel, Apartment & Villa Visits in 30–60 Min",
         "Fit to Fly & Medical Certificates",
         "Official Receipts for Travel Insurance (Bupa, Allianz)",
         "Adults, Children & Urgent Care",
@@ -221,7 +221,7 @@ export const translations = {
       call: "Llámanos 24/7",
       trusts: [
         "Médicos Colegiados en Inglés y Español",
-        "Visitas a Hoteles y Villas en 30–60 Min",
+        "Visitas a Hoteles, Apartamentos y Villas en 30–60 Min",
         "Certificados Fit to Fly e Informes Médicos",
         "Facturas e Informes para Seguros Médicos",
         "Atención 24/7 Adultos y Pediatría",

@@ -1,4 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
+import type { Locale } from "@/data/content";
+import { getPrescriptionHubHref } from "@/data/prescriptions";
 
 const serviceImages: Record<string, string> = {
   hotel: "/service_hotel.png",
@@ -16,9 +19,16 @@ interface ServicesListProps {
   title: string;
   subtitle: string;
   items: { icon: string; title: string; desc: string }[];
+  locale?: Locale;
 }
 
-export default function ServicesList({ title, subtitle, items }: ServicesListProps) {
+export default function ServicesList({
+  title,
+  subtitle,
+  items,
+  locale = "en",
+}: ServicesListProps) {
+  const rxHref = getPrescriptionHubHref(locale);
   return (
     <section
       id="services"
@@ -63,7 +73,16 @@ export default function ServicesList({ title, subtitle, items }: ServicesListPro
             {/* Text below image */}
             <div className="p-5 flex flex-col items-center text-center border-b border-slate-100 bg-white group-hover:bg-[#f0f7ff] transition-colors duration-300 h-full">
               <p className="font-700 text-slate-900 mb-2 text-base group-hover:text-[#0A6EBD] transition-colors duration-200">
-                {item.title}
+                {item.icon === "prescription" ? (
+                  <Link
+                    href={rxHref}
+                    className="after:absolute after:inset-0 after:z-10 focus:outline-none"
+                  >
+                    {item.title} <span aria-hidden="true">→</span>
+                  </Link>
+                ) : (
+                  item.title
+                )}
               </p>
               <p className="text-sm text-slate-500 leading-relaxed">{item.desc}</p>
             </div>

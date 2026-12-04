@@ -155,7 +155,7 @@ function resolvePage(segments: string[]): PageType {
 
 const HOME_META: Record<Locale, { title: string; description: string }> = {
   en: {
-    title: "24/7 Urgent Care & Doctor Near You in Marbella & Costa del Sol",
+    title: "Doctor Near You in Marbella & Costa del Sol | Urgent Care 24H",
     description:
       "Urgent care near you: English-speaking private doctor visits your hotel room, villa or apartment in Marbella & Costa del Sol in 30–60 min. Call 24/7.",
   },
@@ -302,7 +302,7 @@ export function buildCitySchema(
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "5.0",
-      reviewCount: "5",
+      reviewCount: "11",
       bestRating: "5",
       worstRating: "1",
     },
@@ -315,13 +315,13 @@ export function buildCitySchema(
           price: "90.00",
           priceCurrency: "EUR",
           availability: "https://schema.org/InStock",
-          url: canonical,
+          url: `${SITE_URL}${getPrescriptionHubHref(locale)}`,
           areaServed: { "@type": "Country", name: "Spain" },
           itemOffered: {
             "@type": "MedicalProcedure",
-            name: "Express Online Consultation + Official Spanish QR Prescription & Medical Report",
+            name: "Express Online Consultation + Official Spanish QR Prescription",
             description:
-              "15-minute phone or WhatsApp consultation with a licensed doctor in Spain. Includes official Spanish electronic prescription with QR code valid at all 22,000+ pharmacies in Spain and signed medical report with ICD-10 diagnosis for travel insurance reimbursement.",
+              "15-minute phone or WhatsApp consultation with a licensed doctor in Spain. Includes official Spanish electronic prescription with QR code valid at all 22,000+ pharmacies in Spain.",
           },
         },
         ...(city.slug === "nerja"
@@ -459,8 +459,8 @@ export function buildPharmacyBlogFaqSchema(locale: Locale) {
         acceptedAnswer: {
           "@type": "Answer",
           text: isEs
-            ? "No. Tras el Brexit, las recetas británicas del NHS y las recetas de EE. UU., Canadá o fuera de la UE no tienen validez legal en las farmacias de España. Mediante nuestra Teleconsulta Express de 90€ (en 15 minutos por teléfono/WhatsApp), un médico colegiado en España emite tu Receta Electrónica Oficial con código QR válida en las 22.000+ farmacias de toda España más el Informe Médico CIE-10 para tu seguro."
-            : "No. Following Brexit, UK NHS paper prescriptions, NHS App barcodes, and non-EU prescriptions (USA, Canada, Australia) are not legally accepted in Spanish pharmacies. Through our €90 Express Online Consultation (15 minutes via phone/WhatsApp), a licensed doctor in Spain issues an Official Spanish Electronic Prescription (QR Code) valid at all 22,000+ pharmacies across Spain, plus a Signed ICD-10 Medical Report for your travel insurance.",
+            ? "No. Tras el Brexit, las recetas británicas del NHS y las recetas de EE. UU., Canadá o fuera de la UE no tienen validez legal en las farmacias de España. Mediante nuestra Teleconsulta Express de 90€ (en 15 minutos por teléfono/WhatsApp), un médico colegiado en España emite tu Receta Electrónica Oficial con código QR válida en las 22.000+ farmacias de toda España."
+            : "No. Following Brexit, UK NHS paper prescriptions, NHS App barcodes, and non-EU prescriptions (USA, Canada, Australia) are not legally accepted in Spanish pharmacies. Through our €90 Express Online Consultation (15 minutes via phone/WhatsApp), a licensed doctor in Spain issues an Official Spanish Electronic Prescription (QR Code) valid at all 22,000+ pharmacies across Spain.",
         },
       },
       {
@@ -471,8 +471,8 @@ export function buildPharmacyBlogFaqSchema(locale: Locale) {
         acceptedAnswer: {
           "@type": "Answer",
           text: isEs
-            ? "En España está prohibida la venta sin receta de antibióticos (Monurol / Fosfomicina, Amoxicilina, Augmentine, Ciprofloxacino), gotas óticas antibióticas (Cetraxal Plus) e inhaladores (Ventolin / Salbutamol). Nuestro médico evalúa tus síntomas en 15 minutos y te envía al móvil la Receta Electrónica Oficial con código QR junto con el Informe Médico para tu seguro (90€)."
-            : "Spanish pharmacies are legally prohibited from selling oral antibiotics (Monurol / Fosfomicina, Amoxicillin, Augmentin, Ciprofloxacin), antibiotic ear/eye drops (Cetraxal Plus, Tobrex), or asthma inhalers (Ventolin / Salbutamol) over the counter. Our doctor evaluates your symptoms in 15 minutes and sends an Official Spanish QR Prescription + Travel Insurance Medical Report directly to your phone (€90).",
+            ? "En España está prohibida la venta sin receta de antibióticos (Monurol / Fosfomicina, Amoxicilina, Augmentine, Ciprofloxacino), gotas óticas antibióticas (Cetraxal Plus) e inhaladores (Ventolin / Salbutamol). Nuestro médico evalúa tus síntomas en 15 minutos y te envía al móvil la Receta Electrónica Oficial con código QR (90€)."
+            : "Spanish pharmacies are legally prohibited from selling oral antibiotics (Monurol / Fosfomicina, Amoxicillin, Augmentin, Ciprofloxacin), antibiotic ear/eye drops (Cetraxal Plus, Tobrex), or asthma inhalers (Ventolin / Salbutamol) over the counter. Our doctor evaluates your symptoms in 15 minutes and sends an Official Spanish QR Prescription directly to your phone (€90).",
         },
       },
       {
@@ -485,18 +485,6 @@ export function buildPharmacyBlogFaqSchema(locale: Locale) {
           text: isEs
             ? "Si la aerolínea extravió tu maleta o olvidaste tu medicación crónica (hipertensión, tiroides / Eutirox, colesterol, diabetes), un médico colegiado revisa tu tratamiento en 15 minutos y te envía por WhatsApp una Receta Oficial Española con código QR válida en cualquier farmacia de Península, Baleares y Canarias (90€)."
             : "If your luggage was delayed or you forgot your daily medication (blood pressure, thyroid / levothyroxine, cholesterol, diabetes), our licensed Spanish doctor verifies your treatment in 15 minutes and issues an Official Spanish QR Prescription via WhatsApp valid at any pharmacy in Mainland Spain, the Balearic Islands, and the Canary Islands (€90).",
-        },
-      },
-      {
-        "@type": "Question",
-        name: isEs
-          ? "¿Se entrega informe médico y factura oficial para el seguro de viaje en la Teleconsulta de 90€?"
-          : "Do I receive a signed medical report and official invoice for my travel insurance with the €90 Online Consultation?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: isEs
-            ? "Sí. Tras la valoración médica telemática por 90€, además de la Receta Electrónica Oficial con código QR (bajo indicación médica), recibes un Informe Médico Clínico firmado con código diagnóstico CIE-10 / ICD-10 y factura oficial desglosada para que puedas tramitar la solicitud de reembolso ante tu seguro de viaje conforme a las condiciones de tu póliza."
-            : "Yes. Following the €90 online doctor consultation, in addition to the Official Spanish QR Prescription (when medically indicated), you receive a Signed Clinical Medical Report with ICD-10 diagnosis code and an itemized official invoice so you can submit a reimbursement claim to your travel insurance provider according to your policy terms.",
         },
       },
     ],
@@ -522,7 +510,7 @@ export async function generateMetadata({
     const canonical =
       page.locale === "en" ? siteUrl : `${siteUrl}/${page.locale}`;
     return {
-      title: meta.title,
+      title: page.locale === "en" ? { absolute: meta.title } : meta.title,
       description: meta.description,
       alternates: {
         canonical,
@@ -774,8 +762,8 @@ export default async function Page({
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 36.7213,
-        longitude: -4.4214,
+        latitude: 36.5852582,
+        longitude: -4.7515889,
       },
       hasMap: GOOGLE_MAPS_URL,
       areaServed: [
@@ -818,7 +806,7 @@ export default async function Page({
       aggregateRating: {
         "@type": "AggregateRating",
         ratingValue: "5.0",
-        reviewCount: "5",
+        reviewCount: "11",
         bestRating: "5",
         worstRating: "1",
       },
@@ -831,13 +819,13 @@ export default async function Page({
             price: "90.00",
             priceCurrency: "EUR",
             availability: "https://schema.org/InStock",
-            url: siteUrl,
+            url: `${siteUrl}${getPrescriptionHubHref(locale)}`,
             areaServed: { "@type": "Country", name: "Spain" },
             itemOffered: {
               "@type": "MedicalProcedure",
-              name: "Express Online Consultation + Official Spanish QR Prescription & Medical Report",
+              name: "Express Online Consultation + Official Spanish QR Prescription",
               description:
-                "15-minute phone or WhatsApp consultation with a licensed doctor in Spain. Includes official Spanish electronic prescription with QR code valid at all 22,000+ pharmacies across Spain and signed medical report with ICD-10 diagnosis for travel insurance reimbursement.",
+                "15-minute phone or WhatsApp consultation with a licensed doctor in Spain. Includes official Spanish electronic prescription with QR code valid at all 22,000+ pharmacies across Spain.",
             },
           },
           {
@@ -937,6 +925,7 @@ export default async function Page({
             title={t.services.title}
             subtitle={t.services.subtitle}
             items={[...t.services.list]}
+            locale={locale}
           />
           <ServiceAreas
             title={t.areas.title}
@@ -1088,25 +1077,36 @@ export default async function Page({
                     </>
                   )}
                   <div className="hidden sm:block w-px h-12 bg-white/20" />
-                  <a
-                    href={`https://wa.me/34637255224?text=${encodeURIComponent(`Hello, I need an Express Online Consultation + Spanish QR Prescription in ${city.name}.`)}`}
-                    data-triage="rx"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3.5 text-start group cursor-pointer hover:opacity-95 transition-opacity"
-                  >
-                    <div className="bg-amber-500 group-hover:bg-amber-400 transition-colors p-3 rounded-xl shadow-lg shadow-amber-500/30 flex justify-center items-center min-w-[5rem]">
+                  <div className="flex items-center gap-3.5 text-start">
+                    <a
+                      href={`https://wa.me/34637255224?text=${encodeURIComponent(`Hello, I need an Express Online Consultation + Spanish QR Prescription in ${city.name}.`)}`}
+                      data-triage="rx"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-amber-500 hover:bg-amber-400 transition-colors p-3 rounded-xl shadow-lg shadow-amber-500/30 flex justify-center items-center min-w-[5rem] cursor-pointer"
+                      aria-label="Online Consultation + Prescription"
+                    >
                       <span className="text-2xl font-800 text-white tracking-tight leading-none">€90</span>
-                    </div>
+                    </a>
                     <div className="flex flex-col text-start">
-                      <span className="text-white font-600 leading-tight text-base sm:text-lg group-hover:text-amber-300 transition-colors">
+                      <a
+                        href={`https://wa.me/34637255224?text=${encodeURIComponent(`Hello, I need an Express Online Consultation + Spanish QR Prescription in ${city.name}.`)}`}
+                        data-triage="rx"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-white font-600 leading-tight text-base sm:text-lg hover:text-amber-300 transition-colors cursor-pointer"
+                      >
                         Online Consultation + Prescription
-                      </span>
-                      <span className="text-amber-300/90 text-xs sm:text-sm font-600 mt-0.5">
-                        15 Min · All Spain
-                      </span>
+                      </a>
+                      <Link
+                        href={getPrescriptionHubHref(locale)}
+                        className="text-amber-300/90 hover:text-amber-200 hover:underline text-xs sm:text-sm font-600 mt-0.5 inline-flex items-center gap-1"
+                      >
+                        <span>15 Min · All Spain</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
                     </div>
-                  </a>
+                  </div>
                 </div>
               )}
 
@@ -1168,6 +1168,7 @@ export default async function Page({
             title={t.services.title}
             subtitle={t.services.subtitle}
             items={[...t.services.list]}
+            locale={locale}
           />
           <ServiceAreas
             title={t.areas.title}

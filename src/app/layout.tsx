@@ -144,11 +144,6 @@ export default async function RootLayout({
       <head>
         <meta name="google" content="notranslate" />
         <meta name="theme-color" content="#0A6EBD" />
-        {/* ── Geo / Local SEO meta tags ─────────────────── */}
-        <meta name="geo.region" content="ES-MA" />
-        <meta name="geo.placename" content="Málaga, Costa del Sol, Spain" />
-        <meta name="geo.position" content="36.7213;-4.4214" />
-        <meta name="ICBM" content="36.7213, -4.4214" />
         {/* ── Performance hints ─────────────────────────── */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
